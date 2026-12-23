@@ -20,6 +20,4 @@ The arm and shoulder cases use 65% of the PLA strength and 80% of its stiffness,
 
 Not covered: impacts at full speed (about 60 N), side load on the servo shafts, gears, screws, repeated loads, and the hand plates, turret, base stand and base frame. Clamped faces are rigid in the model, so real factors can be lower.
 
-In a rigid-body simulation (MuJoCo), the arm lifted a 380 g can and a 300 g glass and set them down upright.
-
-The load cases are in `CAD/*.test.txt`, and the simulation is in `CAD/try_it.tab.txt`.
+The load cases are in `CAD/*.test.txt`. The [MuJoCo model](../Simulation) covers motion, grip and servo torque.

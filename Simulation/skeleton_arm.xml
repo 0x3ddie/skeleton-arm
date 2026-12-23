@@ -1,0 +1,236 @@
+<mujoco model="skeleton_arm">
+  <compiler angle="radian" meshdir="assets"/>
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10"/>
+
+  <default>
+    <!-- 12 V STS3215: 2.94 N m stall torque, 0.222 s/60 deg. Force limits are for a 50 % torque setting. -->
+    <default class="sts3215">
+      <joint damping="0.6" armature="0.028" frictionloss="0.05"/>
+      <position kp="60" forcerange="-1.47 1.47" inheritrange="1"/>
+    </default>
+    <!-- Two servos on one joint -->
+    <default class="sts3215_x2">
+      <joint damping="1.2" armature="0.056" frictionloss="0.1"/>
+      <position kp="120" forcerange="-2.94 2.94" inheritrange="1"/>
+    </default>
+    <default class="coupled">
+      <joint damping="0.002" armature="0.0005"/>
+    </default>
+    <default class="visual">
+      <geom type="mesh" contype="0" conaffinity="0" group="2" density="0"/>
+    </default>
+    <!-- The arm touches the base and the world, but not itself -->
+    <default class="collision">
+      <geom type="box" contype="1" conaffinity="2" group="3" density="0" friction="0.4"/>
+      <default class="pad">
+        <geom friction="1 0.01 0.001" condim="6" priority="1" solref="0.01 1"/>
+      </default>
+    </default>
+    <default class="collision_base">
+      <geom type="box" contype="2" conaffinity="1" group="3" density="0" friction="0.4"/>
+    </default>
+    <site size="0.003" group="4"/>
+  </default>
+
+  <asset>
+    <material name="white" rgba="0.90 0.88 0.83 1"/>
+    <material name="orange" rgba="0.90 0.38 0.14 1"/>
+    <material name="dark" rgba="0.13 0.14 0.16 1"/>
+    <material name="steel" rgba="0.55 0.57 0.60 1" specular="0.7"/>
+    <material name="rubber" rgba="0.08 0.08 0.09 1"/>
+    <material name="pcb" rgba="0.10 0.25 0.17 1"/>
+    <mesh file="finger_right_orange.stl"/>
+    <mesh file="finger_right_steel.stl"/>
+    <mesh file="finger_right_rubber.stl"/>
+    <mesh file="finger_right_white.stl"/>
+    <mesh file="finger_left_orange.stl"/>
+    <mesh file="finger_left_steel.stl"/>
+    <mesh file="finger_left_rubber.stl"/>
+    <mesh file="finger_left_white.stl"/>
+    <mesh file="base_steel.stl"/>
+    <mesh file="base_orange.stl"/>
+    <mesh file="base_white.stl"/>
+    <mesh file="base_dark.stl"/>
+    <mesh file="base_pcb.stl"/>
+    <mesh file="gripper_steel.stl"/>
+    <mesh file="gripper_orange.stl"/>
+    <mesh file="gripper_white.stl"/>
+    <mesh file="gripper_dark.stl"/>
+    <mesh file="wrist_steel.stl"/>
+    <mesh file="wrist_orange.stl"/>
+    <mesh file="wrist_white.stl"/>
+    <mesh file="wrist_dark.stl"/>
+    <mesh file="forearm_steel.stl"/>
+    <mesh file="forearm_orange.stl"/>
+    <mesh file="forearm_white.stl"/>
+    <mesh file="forearm_dark.stl"/>
+    <mesh file="upper_arm_steel.stl"/>
+    <mesh file="upper_arm_orange.stl"/>
+    <mesh file="upper_arm_white.stl"/>
+    <mesh file="upper_arm_dark.stl"/>
+    <mesh file="shoulder_steel.stl"/>
+    <mesh file="shoulder_orange.stl"/>
+    <mesh file="shoulder_white.stl"/>
+    <mesh file="shoulder_dark.stl"/>
+    <mesh file="crank_left_steel.stl"/>
+    <mesh file="crank_left_white.stl"/>
+    <mesh file="link_right_white.stl"/>
+    <mesh file="link_left_white.stl"/>
+    <mesh file="crank_right_white.stl"/>
+  </asset>
+
+  <worldbody>
+    <body name="base" pos="0 0 0">
+      <inertial pos="-0.0536812 0.00241944 0.0111894" mass="0.69616" fullinertia="0.00170178 0.00174897 0.00193594 -4.49053e-05 -0.000442289 -1.75477e-05"/>
+      <geom class="visual" mesh="base_steel" material="steel"/>
+      <geom class="visual" mesh="base_orange" material="orange"/>
+      <geom class="visual" mesh="base_white" material="white"/>
+      <geom class="visual" mesh="base_dark" material="dark"/>
+      <geom class="visual" mesh="base_pcb" material="pcb"/>
+      <geom name="base_frame_col" class="collision_base" pos="-0.02615 0 0.0095" size="0.07215 0.067 0.0095"/>
+      <geom name="stand_col" class="collision_base" pos="0 0 0.032" size="0.0355 0.0354856 0.022"/>
+      <geom name="supply_col" class="collision_base" pos="-0.065 0.002 0.02575" size="0.025 0.0645 0.01575"/>
+    <body name="shoulder" pos="0 0 0">
+      <inertial pos="-1.92259e-05 -0.0247896 0.098343" mass="0.2412" fullinertia="0.000369547 0.00017113 0.000234019 -1.90483e-07 -8.88312e-08 2.3846e-05"/>
+      <joint name="shoulder_pan" class="sts3215" axis="0 0 1" range="-2.618 2.618"/>
+      <geom class="visual" mesh="shoulder_steel" material="steel"/>
+      <geom class="visual" mesh="shoulder_orange" material="orange"/>
+      <geom class="visual" mesh="shoulder_white" material="white"/>
+      <geom class="visual" mesh="shoulder_dark" material="dark"/>
+      <site name="shoulder_band_a" pos="0 0.035825 0.0656323"/>
+      <body name="upper_arm" pos="0 0 0.128625">
+        <inertial pos="4.37738e-05 0.000553268 0.0697917" mass="0.18414" fullinertia="0.000523717 0.000462887 8.49426e-05 -4.17478e-07 1.91062e-07 1.89381e-05"/>
+        <joint name="shoulder_lift" class="sts3215_x2" axis="0 1 0" range="-1.0472 1.6581"/>
+        <geom class="visual" mesh="upper_arm_steel" material="steel"/>
+        <geom class="visual" mesh="upper_arm_orange" material="orange"/>
+        <geom class="visual" mesh="upper_arm_white" material="white"/>
+        <geom class="visual" mesh="upper_arm_dark" material="dark"/>
+        <geom name="upper_r_col" class="collision" pos="0 0.016625 0.0491057" size="0.019 0.0076 0.0638943"/>
+        <geom name="upper_l_col" class="collision" pos="0 -0.018725 0.0510001" size="0.019 0.0067 0.0619999"/>
+        <geom name="elbow_servo_col" class="collision" pos="0 -0.0012 0.1175" size="0.01236 0.018625 0.02261"/>
+        <site name="shoulder_band_b" pos="0 0.035825 -0.0299928"/>
+        <site name="elbow_band_a" pos="0.0045 0.035225 0.0320072"/>
+        <body name="forearm" pos="0 0 0.13">
+          <inertial pos="-0.000971899 0.00207997 0.0567824" mass="0.15634" fullinertia="0.00025591 0.000219469 6.16657e-05 4.3329e-06 -1.12338e-05 3.03791e-05"/>
+          <joint name="elbow_flex" class="sts3215" axis="0 1 0" range="-0.7854 1.7453"/>
+          <geom class="visual" mesh="forearm_steel" material="steel"/>
+          <geom class="visual" mesh="forearm_orange" material="orange"/>
+          <geom class="visual" mesh="forearm_white" material="white"/>
+          <geom class="visual" mesh="forearm_dark" material="dark"/>
+          <geom name="fore_r_col" class="collision" pos="0 0.016025 0.0350072" size="0.019 0.0076 0.0479928"/>
+          <geom name="fore_l_col" class="collision" pos="0 -0.019325 0.0360001" size="0.019 0.0067 0.0469999"/>
+          <geom name="wrist_servo_col" class="collision" pos="0 -0.0018 0.0875" size="0.01236 0.018625 0.02261"/>
+          <site name="elbow_band_b" pos="-0.0212096 0.035225 -0.0212096"/>
+          <body name="wrist" pos="0 0 0.1">
+            <inertial pos="-0.0107005 -0.0018 0.0388803" mass="0.1074" fullinertia="4.70116e-05 4.70002e-05 3.66539e-05 -1.56544e-14 5.70165e-06 5.13387e-14"/>
+            <joint name="wrist_flex" class="sts3215" axis="0 1 0" range="-1.6581 1.6581"/>
+            <geom class="visual" mesh="wrist_steel" material="steel"/>
+            <geom class="visual" mesh="wrist_orange" material="orange"/>
+            <geom class="visual" mesh="wrist_white" material="white"/>
+            <geom class="visual" mesh="wrist_dark" material="dark"/>
+            <geom name="hand_r_col" class="collision" pos="-0.0112818 0.018925 0.0246519" size="0.0237182 0.0021 0.0356481"/>
+            <geom name="hand_l_col" class="collision" pos="-0.0112818 -0.022525 0.0246519" size="0.0237182 0.0021 0.0356481"/>
+            <geom name="roll_servo_col" class="collision" pos="-0.0125 -0.0018 0.0414" size="0.02261 0.01236 0.018625"/>
+            <body name="gripper" pos="0 -0.0018 0.0422">
+              <inertial pos="-0.0253078 0.00103913 0.0373651" mass="0.0902" fullinertia="2.51424e-05 2.34883e-05 3.62584e-05 -4.54947e-07 3.81079e-06 -1.65548e-07"/>
+              <joint name="wrist_roll" class="sts3215" axis="0 0 1" range="-2.618 2.618"/>
+              <geom class="visual" mesh="gripper_steel" material="steel"/>
+              <geom class="visual" mesh="gripper_orange" material="orange"/>
+              <geom class="visual" mesh="gripper_white" material="white"/>
+              <geom class="visual" mesh="gripper_dark" material="dark"/>
+              <geom name="palm_col" class="collision" pos="-0.00144458 6.29602e-11 0.034575" size="0.0139304 0.0365 0.01675"/>
+              <geom name="gripper_servo_col" class="collision" pos="-0.0311 0.0005 0.039325" size="0.018625 0.02261 0.01236"/>
+              <site name="gripper_tip" pos="-5e-05 6.29602e-11 0.117325"/>
+              <body name="crank_left" pos="0 -0.012 0.039325">
+                <inertial pos="-0.00862871 -7.97847e-09 0.00727353" mass="0.0072" fullinertia="1.58809e-06 1.42982e-06 2.18713e-07 8.74877e-15 -2.48744e-08 2.02501e-12"/>
+                <joint name="gripper" class="sts3215" axis="1 0 0" range="-0.11868 1.2915"/>
+                <geom class="visual" mesh="crank_left_steel" material="steel"/>
+                <geom class="visual" mesh="crank_left_white" material="white"/>
+                <geom name="crank_a_col" class="collision" pos="-0.0092625 -4.45304e-15 0.0173437" size="0.0032125 0.0134982 0.0308419"/>
+                <body name="finger_left" pos="0 0 0.042">
+                  <inertial pos="-0.000581581 -0.00609148 0.0120998" mass="0.0207" fullinertia="9.39206e-06 8.78414e-06 2.9513e-06 -5.32433e-08 -6.56305e-07 -2.23676e-06"/>
+                  <joint name="finger_left" class="coupled" axis="1 0 0"/>
+                  <geom class="visual" mesh="finger_left_orange" material="orange"/>
+                  <geom class="visual" mesh="finger_left_steel" material="steel"/>
+                  <geom class="visual" mesh="finger_left_rubber" material="rubber"/>
+                  <geom class="visual" mesh="finger_left_white" material="white"/>
+                  <geom name="finger_a_col" class="collision" pos="-5.00004e-05 -0.00950634 0.0184043" size="0.012 0.0156932 0.0335957"/>
+                  <geom name="pads0_col" class="pad" pos="-5e-05 0.006 0.036" size="0.012 0.001 0.015"/>
+                </body>
+              </body>
+              <body name="link_left" pos="0 -0.031 0.030325">
+                <inertial pos="-0.00814493 -7.63507e-08 0.0218084" mass="0.002" fullinertia="4.43538e-07 4.32698e-07 1.66952e-08 3.43978e-14 -1.32683e-11 -3.8097e-13"/>
+                <joint name="link_left" class="coupled" axis="1 0 0"/>
+                <geom class="visual" mesh="link_left_white" material="white"/>
+                <geom name="link_a_col" class="collision" pos="-0.00815 1.52656e-16 0.0214996" size="0.0021 0.00619974 0.0266858"/>
+              </body>
+              <body name="crank_right" pos="0 0.012 0.039325">
+                <inertial pos="-0.00814743 -6.84862e-08 0.0140903" mass="0.004" fullinertia="1.12958e-06 1.02929e-06 1.1202e-07 4.60311e-14 -6.46361e-11 -1.20814e-12"/>
+                <joint name="crank_right" class="coupled" axis="1 0 0"/>
+                <geom class="visual" mesh="crank_right_white" material="white"/>
+                <geom name="crank_b_col" class="collision" pos="-0.00815 4.3715e-15 0.0174517" size="0.0021 0.0132821 0.0307338"/>
+                <body name="finger_right" pos="0 0 0.042">
+                  <inertial pos="-0.000581581 0.00609148 0.0120998" mass="0.0207" fullinertia="9.39206e-06 8.78414e-06 2.9513e-06 5.32433e-08 -6.56305e-07 2.23676e-06"/>
+                  <joint name="finger_right" class="coupled" axis="1 0 0"/>
+                  <geom class="visual" mesh="finger_right_orange" material="orange"/>
+                  <geom class="visual" mesh="finger_right_steel" material="steel"/>
+                  <geom class="visual" mesh="finger_right_rubber" material="rubber"/>
+                  <geom class="visual" mesh="finger_right_white" material="white"/>
+                  <geom name="finger_b_col" class="collision" pos="-5.00004e-05 0.00950634 0.0184043" size="0.012 0.0156932 0.0335957"/>
+                  <geom name="pads1_col" class="pad" pos="-5e-05 -0.006 0.036" size="0.012 0.001 0.015"/>
+                </body>
+              </body>
+              <body name="link_right" pos="0 0.031 0.030325">
+                <inertial pos="-0.00814493 -7.63507e-08 0.0218084" mass="0.002" fullinertia="4.43538e-07 4.32698e-07 1.66952e-08 3.43978e-14 -1.32683e-11 -3.8097e-13"/>
+                <joint name="link_right" class="coupled" axis="1 0 0"/>
+                <geom class="visual" mesh="link_right_white" material="white"/>
+                <geom name="link_b_col" class="collision" pos="-0.00815 -1.26288e-15 0.0214996" size="0.0021 0.00619974 0.0266858"/>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    </body>
+  </worldbody>
+
+  <contact>
+    <exclude body1="base" body2="shoulder"/>
+    <exclude body1="base" body2="upper_arm"/>
+  </contact>
+
+  <tendon>
+    <!-- Rubber bands. The first value of springlength is slack, the second is where the pull starts. -->
+    <spatial name="shoulder_bands" width="0.003" rgba="0.2 0.2 0.22 1" stiffness="780" damping="1" springlength="0 0.020">
+      <site site="shoulder_band_a"/>
+      <site site="shoulder_band_b"/>
+    </spatial>
+    <spatial name="elbow_bands" width="0.003" rgba="0.2 0.2 0.22 1" stiffness="330" damping="1" springlength="0 0.001">
+      <site site="elbow_band_a"/>
+      <site site="elbow_band_b"/>
+    </spatial>
+  </tendon>
+
+  <equality>
+    <!-- Gears and parallel links of the gripper -->
+    <joint joint1="crank_right" joint2="gripper" polycoef="0 -1 0 0 0" solref="0.004 1"/>
+    <joint joint1="link_left" joint2="gripper" polycoef="0 1 0 0 0" solref="0.004 1"/>
+    <joint joint1="link_right" joint2="gripper" polycoef="0 -1 0 0 0" solref="0.004 1"/>
+    <joint joint1="finger_left" joint2="gripper" polycoef="0 -1 0 0 0" solref="0.004 1"/>
+    <joint joint1="finger_right" joint2="gripper" polycoef="0 1 0 0 0" solref="0.004 1"/>
+  </equality>
+
+  <actuator>
+    <position name="shoulder_pan" joint="shoulder_pan" class="sts3215"/>
+    <position name="shoulder_lift" joint="shoulder_lift" class="sts3215_x2"/>
+    <position name="elbow_flex" joint="elbow_flex" class="sts3215"/>
+    <position name="wrist_flex" joint="wrist_flex" class="sts3215"/>
+    <position name="wrist_roll" joint="wrist_roll" class="sts3215"/>
+    <position name="gripper" joint="gripper" class="sts3215"/>
+  </actuator>
+
+  <sensor>
+    <framepos name="gripper_pos" objtype="site" objname="gripper_tip"/>
+    <framequat name="gripper_quat" objtype="site" objname="gripper_tip"/>
+  </sensor>
+</mujoco>

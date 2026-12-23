@@ -75,6 +75,19 @@ lerobot-calibrate --robot.type=so101_follower --robot.port=PORT --robot.id=arm1
 
 The patch has been tested only with simulated servos. Before the first movement, set the torque and temperature limits in [docs/assembly.md](docs/assembly.md).
 
+## Simulation
+
+[Simulation](Simulation) has a MuJoCo model of the arm with the rubber bands, the gripper linkage and an overhead camera. The actuators use the LeRobot joint names.
+
+```bash
+pip install mujoco
+python -m mujoco.viewer --mjcf=Simulation/scene.xml
+```
+
+<p align="center">
+  <img src="media/pick_can.gif" width="60%" alt="The simulated arm moves a can">
+</p>
+
 ## CAD
 
 [STEP/skeleton_arm.step](STEP/skeleton_arm.step) has the full assembly. The parametric source is in [CAD](CAD) as Partdown text files. [docs/stress_tests.md](docs/stress_tests.md) lists the load cases and results.

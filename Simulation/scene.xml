@@ -1,0 +1,27 @@
+<mujoco model="skeleton_arm_scene">
+  <include file="skeleton_arm.xml"/>
+
+  <visual>
+    <global offwidth="1280" offheight="960"/>
+    <headlight ambient="0.3 0.3 0.3" diffuse="0.2 0.2 0.2" specular="0 0 0"/>
+    <map znear="0.01"/>
+  </visual>
+  <statistic center="0.15 0 0.18" extent="0.6"/>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.93 0.94 0.95" rgb2="0.70 0.74 0.78" width="256" height="256"/>
+    <material name="desk" rgba="0.78 0.66 0.50 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.4 -0.5 1.4" dir="-0.2 0.35 -1" diffuse="0.5 0.5 0.5" specular="0.1 0.1 0.1"/>
+    <geom name="desk" type="box" pos="0.41 0 -0.011" size="0.5 0.6 0.011" material="desk" contype="2" conaffinity="3" friction="0.5"/>
+    <!-- Logitech C270, 900 mm above the desk -->
+    <camera name="overhead" pos="0.2 0 0.9" xyaxes="0 -1 0 1 0 0" fovy="28.1" resolution="1280 720"/>
+    <camera name="front" pos="0.86 0.42 0.42" xyaxes="-0.5199 0.8542 0 -0.2974 -0.181 0.9374" fovy="38"/>
+  </worldbody>
+
+  <keyframe>
+    <key name="home" qpos="0 -0.2618 1.7104 0.64577 0 0.5236 -0.5236 0.5236 -0.5236 0.5236 -0.5236" ctrl="0 -0.2618 1.7104 0.64577 0 0.5236"/>
+  </keyframe>
+</mujoco>

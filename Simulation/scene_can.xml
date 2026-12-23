@@ -1,0 +1,33 @@
+<mujoco model="skeleton_arm_can">
+  <include file="skeleton_arm.xml"/>
+
+  <visual>
+    <global offwidth="1280" offheight="960"/>
+    <headlight ambient="0.3 0.3 0.3" diffuse="0.2 0.2 0.2" specular="0 0 0"/>
+    <map znear="0.01"/>
+  </visual>
+  <statistic center="0.15 0 0.18" extent="0.6"/>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.93 0.94 0.95" rgb2="0.70 0.74 0.78" width="256" height="256"/>
+    <material name="desk" rgba="0.78 0.66 0.50 1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.4 -0.5 1.4" dir="-0.2 0.35 -1" diffuse="0.5 0.5 0.5" specular="0.1 0.1 0.1"/>
+    <geom name="desk" type="box" pos="0.41 0 -0.011" size="0.5 0.6 0.011" material="desk" contype="2" conaffinity="3" friction="0.5"/>
+    <!-- Logitech C270, 900 mm above the desk -->
+    <camera name="overhead" pos="0.2 0 0.9" xyaxes="0 -1 0 1 0 0" fovy="28.1" resolution="1280 720"/>
+    <camera name="front" pos="0.86 0.42 0.42" xyaxes="-0.5199 0.8542 0 -0.2974 -0.181 0.9374" fovy="38"/>
+    <!-- Full 355 ml can -->
+    <body name="can" pos="0.26398 -0.20625 0.0785">
+      <freejoint name="can"/>
+      <geom name="can" type="cylinder" size="0.029 0.0785" mass="0.38" rgba="0.18 0.5 0.56 1" contype="2" conaffinity="3" friction="0.5"/>
+    </body>
+    <geom name="target" type="cylinder" pos="0.26398 0.20625 0.0005" size="0.045 0.0005" rgba="0.72 0.54 0.34 1" contype="0" conaffinity="0"/>
+  </worldbody>
+
+  <keyframe>
+    <key name="home" qpos="0 -0.2618 1.7104 0.64577 0 0.5236 -0.5236 0.5236 -0.5236 0.5236 -0.5236 0.26398 -0.20625 0.0785 1 0 0 0" ctrl="0 -0.2618 1.7104 0.64577 0 0.5236"/>
+  </keyframe>
+</mujoco>
