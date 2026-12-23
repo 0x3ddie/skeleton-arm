@@ -88,6 +88,12 @@ python -m mujoco.viewer --mjcf=Simulation/scene.xml
   <img src="media/pick_can.gif" width="60%" alt="The simulated arm moves a can">
 </p>
 
+It also has Gymnasium environments for a reach and a pick task, a PufferLib training script and two trained policies. In simulation, both policies passed all of 500 test episodes. The [benchmark and training videos](Simulation/README.md#reinforcement-learning) show all runs.
+
+<p align="center">
+  <img src="media/training_pick.gif" width="80%" alt="The pick policy at three points in training">
+</p>
+
 ## CAD
 
 [STEP/skeleton_arm.step](STEP/skeleton_arm.step) has the full assembly. The parametric source is in [CAD](CAD) as Partdown text files. [docs/stress_tests.md](docs/stress_tests.md) lists the load cases and results.

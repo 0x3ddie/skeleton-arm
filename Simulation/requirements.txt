@@ -1,0 +1,5 @@
+mujoco>=4.2
+pufferlib==3.0.0
+matplotlib
+pillow
+imageio[ffmpeg]

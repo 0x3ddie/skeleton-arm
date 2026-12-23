@@ -3,3 +3,5 @@
 *.bgcode
 __pycache__/
 MUJOCO_LOG.TXT
+runs/
+experiments/
