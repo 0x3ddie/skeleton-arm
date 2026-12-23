@@ -1,0 +1,22 @@
+partdown 2
+part "Ball bearing" {
+  bought
+  param bore: length = 40 "Bore"
+  param outer: length = 52 "Outside diameter"
+  param width: length = 7 "Width"
+  param code: count = 6808 "Type number"
+  designation "{code}-2RS, {bore} x {outer} x {width}"
+  material "Bearing steel" (density: 0.0078 g/mm3)
+  color "#b9bdc2"
+  let ring_t = (outer - bore) / 4
+  sketch plan on xy { outline = circle(d: outer) - circle(d: bore) }
+  race = extrude(plan, width)
+  // The seal sits a little below the rings
+  sketch seal_plan on race.top { outline = circle(d: outer - 1.4 * ring_t) - circle(d: bore + 1.4 * ring_t) }
+  seal = cut(seal_plan, depth: 0.4)
+  sketch seal_low_plan on race.bottom { outline = circle(d: outer - 1.4 * ring_t) - circle(d: bore + 1.4 * ring_t) }
+  seal_low = cut(seal_low_plan, depth: 0.4)
+  color seal.floor "#6a6d72"
+  color seal_low.floor "#6a6d72"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

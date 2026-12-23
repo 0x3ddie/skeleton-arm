@@ -1,0 +1,18 @@
+partdown 2
+// Smooth post for the rubber bands, so that the screw thread does not cut them.
+part "Band post" {
+  material "PLA"
+  color "#ee6c2b"
+  made by print(walls: 5, infill: 60)
+  or made by print(walls: 5, infill: 60), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  param length: length = 10.3 in 8..20 "Length"
+  param cap: length = 1.3 in 1.2..3 "Cap thickness"
+  let g = length - cap
+  sketch section on xz { half = polygon([[1.75, 0], [6, 0], [6, g - 8.4], [4, g - 8.4], [4, g - 1.5], [6.5, g], [6.5, length], [1.75, length]]) }
+  body = revolve(section, axis: y)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame head = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+  frame band = place(origin: [0, 0, g - 5], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.near([5, 0, 0]), at: [0, 0])
+}

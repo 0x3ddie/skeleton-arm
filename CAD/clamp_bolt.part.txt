@@ -1,0 +1,15 @@
+partdown 2
+part "Clamp bolt M8" {
+  bought
+  param length: length = 50 in 40..80 "Length"
+  designation "ISO 4017 M8 x {length} hex bolt, full thread"
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#8f959c"
+  sketch shank_plan on xy { outline = circle(d: 7.8) }
+  shank = extrude(shank_plan, length)
+  end_edge = chamfer(edges(shank.end), 0.8)
+  sketch head_plan on xy(0.01) { outline = ngon(6, across: 13) }
+  head = extrude(head_plan, 5.31, down: true)
+  frame head_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tip = place(origin: [0, 0, length], z: [0, 0, 1], x: [1, 0, 0])
+}

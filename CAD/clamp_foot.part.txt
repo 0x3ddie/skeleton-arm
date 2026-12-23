@@ -1,0 +1,14 @@
+partdown 2
+// Spreads the force of the clamp bolt, so that it does not mark the desk.
+part "Clamp foot" {
+  material "PLA"
+  color "#ee6c2b"
+  made by print(walls: 4, infill: 60)
+  or made by print(walls: 4, infill: 60), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  sketch plan on xy { outline = circle(d: 20) }
+  body = extrude(plan, 7)
+  tip_hole = hole(body.bottom, at: [0, 0], d: 8.3, depth: 4)
+  frame bolt = place(origin: [0, 0, 4], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.top, at: [0, 0])
+}

@@ -1,0 +1,1404 @@
+{
+ "title": "Try it",
+ "about": "Lift a full can and a glass",
+ "show": "world",
+ "format": "2.126",
+ "physics": 6,
+ "result": "simulated",
+ "floor": {
+  "material": "floorboards",
+  "z": -750
+ },
+ "place": {
+  "sky": "daylight",
+  "walls": {
+   "x": [
+    -1900,
+    2100
+   ],
+   "y": [
+    -2600,
+    1300
+   ],
+   "high": 2600,
+   "material": "plaster",
+   "color": "#dde3e0"
+  }
+ },
+ "let": {
+  "L1": "upper_r.reach",
+  "L2": "fore_r.reach",
+  "sz": "shoulder_r.reach + 66.6",
+  "tool": "hand_r.servo_x + 40.1 + finger_a.length - 16",
+  "link": "crank_a.reach",
+  "can_g": "asin((29 - 5) / link)",
+  "glass_g": "asin((38 - 5) / link)",
+  "c0_r": "335 - tool - link * cos(can_g)",
+  "c0_v": "88 - sz",
+  "c0_d": "sqrt(c0_r * c0_r + c0_v * c0_v)",
+  "c0_a": "atan2(c0_r, c0_v) - acos((L1 * L1 + c0_d * c0_d - L2 * L2) / (2 * L1 * c0_d))",
+  "c0_f": "atan2(c0_r - L1 * sin(c0_a), c0_v - L1 * cos(c0_a))",
+  "c0_b": "c0_f - c0_a",
+  "c0_c": "90 - c0_f",
+  "c1_r": "335 - tool - link * cos(can_g)",
+  "c1_v": "158 - sz",
+  "c1_d": "sqrt(c1_r * c1_r + c1_v * c1_v)",
+  "c1_a": "atan2(c1_r, c1_v) - acos((L1 * L1 + c1_d * c1_d - L2 * L2) / (2 * L1 * c1_d))",
+  "c1_f": "atan2(c1_r - L1 * sin(c1_a), c1_v - L1 * cos(c1_a))",
+  "c1_b": "c1_f - c1_a",
+  "c1_c": "90 - c1_f",
+  "c2_r": "335 - tool - link * cos(can_g)",
+  "c2_v": "148 - sz",
+  "c2_d": "sqrt(c2_r * c2_r + c2_v * c2_v)",
+  "c2_a": "atan2(c2_r, c2_v) - acos((L1 * L1 + c2_d * c2_d - L2 * L2) / (2 * L1 * c2_d))",
+  "c2_f": "atan2(c2_r - L1 * sin(c2_a), c2_v - L1 * cos(c2_a))",
+  "c2_b": "c2_f - c2_a",
+  "c2_c": "90 - c2_f",
+  "c3_r": "335 - tool - link * cos(can_g)",
+  "c3_v": "206 - sz",
+  "c3_d": "sqrt(c3_r * c3_r + c3_v * c3_v)",
+  "c3_a": "atan2(c3_r, c3_v) - acos((L1 * L1 + c3_d * c3_d - L2 * L2) / (2 * L1 * c3_d))",
+  "c3_f": "atan2(c3_r - L1 * sin(c3_a), c3_v - L1 * cos(c3_a))",
+  "c3_b": "c3_f - c3_a",
+  "c3_c": "90 - c3_f",
+  "c4_r": "335 - tool - link * cos(can_g)",
+  "c4_v": "92.2 - sz",
+  "c4_d": "sqrt(c4_r * c4_r + c4_v * c4_v)",
+  "c4_a": "atan2(c4_r, c4_v) - acos((L1 * L1 + c4_d * c4_d - L2 * L2) / (2 * L1 * c4_d))",
+  "c4_f": "atan2(c4_r - L1 * sin(c4_a), c4_v - L1 * cos(c4_a))",
+  "c4_b": "c4_f - c4_a",
+  "c4_c": "90 - c4_f",
+  "g0_r": "335 - tool - link * cos(glass_g)",
+  "g0_v": "70 - sz",
+  "g0_d": "sqrt(g0_r * g0_r + g0_v * g0_v)",
+  "g0_a": "atan2(g0_r, g0_v) - acos((L1 * L1 + g0_d * g0_d - L2 * L2) / (2 * L1 * g0_d))",
+  "g0_f": "atan2(g0_r - L1 * sin(g0_a), g0_v - L1 * cos(g0_a))",
+  "g0_b": "g0_f - g0_a",
+  "g0_c": "90 - g0_f",
+  "g1_r": "335 - tool - link * cos(glass_g)",
+  "g1_v": "140 - sz",
+  "g1_d": "sqrt(g1_r * g1_r + g1_v * g1_v)",
+  "g1_a": "atan2(g1_r, g1_v) - acos((L1 * L1 + g1_d * g1_d - L2 * L2) / (2 * L1 * g1_d))",
+  "g1_f": "atan2(g1_r - L1 * sin(g1_a), g1_v - L1 * cos(g1_a))",
+  "g1_b": "g1_f - g1_a",
+  "g1_c": "90 - g1_f",
+  "g2_r": "335 - tool - link * cos(glass_g)",
+  "g2_v": "115 - sz",
+  "g2_d": "sqrt(g2_r * g2_r + g2_v * g2_v)",
+  "g2_a": "atan2(g2_r, g2_v) - acos((L1 * L1 + g2_d * g2_d - L2 * L2) / (2 * L1 * g2_d))",
+  "g2_f": "atan2(g2_r - L1 * sin(g2_a), g2_v - L1 * cos(g2_a))",
+  "g2_b": "g2_f - g2_a",
+  "g2_c": "90 - g2_f",
+  "g3_r": "335 - tool - link * cos(glass_g)",
+  "g3_v": "162 - sz",
+  "g3_d": "sqrt(g3_r * g3_r + g3_v * g3_v)",
+  "g3_a": "atan2(g3_r, g3_v) - acos((L1 * L1 + g3_d * g3_d - L2 * L2) / (2 * L1 * g3_d))",
+  "g3_f": "atan2(g3_r - L1 * sin(g3_a), g3_v - L1 * cos(g3_a))",
+  "g3_b": "g3_f - g3_a",
+  "g3_c": "90 - g3_f",
+  "g4_r": "335 - tool - link * cos(glass_g)",
+  "g4_v": "74.2 - sz",
+  "g4_d": "sqrt(g4_r * g4_r + g4_v * g4_v)",
+  "g4_a": "atan2(g4_r, g4_v) - acos((L1 * L1 + g4_d * g4_d - L2 * L2) / (2 * L1 * g4_d))",
+  "g4_f": "atan2(g4_r - L1 * sin(g4_a), g4_v - L1 * cos(g4_a))",
+  "g4_b": "g4_f - g4_a",
+  "g4_c": "90 - g4_f",
+  "v0_r": "345 - tool - link * cos(can_g)",
+  "v0_v": "88 - sz",
+  "v0_d": "sqrt(v0_r * v0_r + v0_v * v0_v)",
+  "v0_a": "atan2(v0_r, v0_v) - acos((L1 * L1 + v0_d * v0_d - L2 * L2) / (2 * L1 * v0_d))",
+  "v0_f": "atan2(v0_r - L1 * sin(v0_a), v0_v - L1 * cos(v0_a))",
+  "v0_b": "v0_f - v0_a",
+  "v0_c": "90 - v0_f",
+  "v1_r": "345 - tool - link * cos(can_g)",
+  "v1_v": "158 - sz",
+  "v1_d": "sqrt(v1_r * v1_r + v1_v * v1_v)",
+  "v1_a": "atan2(v1_r, v1_v) - acos((L1 * L1 + v1_d * v1_d - L2 * L2) / (2 * L1 * v1_d))",
+  "v1_f": "atan2(v1_r - L1 * sin(v1_a), v1_v - L1 * cos(v1_a))",
+  "v1_b": "v1_f - v1_a",
+  "v1_c": "90 - v1_f",
+  "v2_r": "345 - tool - link * cos(can_g)",
+  "v2_v": "148 - sz",
+  "v2_d": "sqrt(v2_r * v2_r + v2_v * v2_v)",
+  "v2_a": "atan2(v2_r, v2_v) - acos((L1 * L1 + v2_d * v2_d - L2 * L2) / (2 * L1 * v2_d))",
+  "v2_f": "atan2(v2_r - L1 * sin(v2_a), v2_v - L1 * cos(v2_a))",
+  "v2_b": "v2_f - v2_a",
+  "v2_c": "90 - v2_f",
+  "v3_r": "345 - tool - link * cos(can_g)",
+  "v3_v": "206 - sz",
+  "v3_d": "sqrt(v3_r * v3_r + v3_v * v3_v)",
+  "v3_a": "atan2(v3_r, v3_v) - acos((L1 * L1 + v3_d * v3_d - L2 * L2) / (2 * L1 * v3_d))",
+  "v3_f": "atan2(v3_r - L1 * sin(v3_a), v3_v - L1 * cos(v3_a))",
+  "v3_b": "v3_f - v3_a",
+  "v3_c": "90 - v3_f",
+  "v4_r": "345 - tool - link * cos(can_g)",
+  "v4_v": "92.2 - sz",
+  "v4_d": "sqrt(v4_r * v4_r + v4_v * v4_v)",
+  "v4_a": "atan2(v4_r, v4_v) - acos((L1 * L1 + v4_d * v4_d - L2 * L2) / (2 * L1 * v4_d))",
+  "v4_f": "atan2(v4_r - L1 * sin(v4_a), v4_v - L1 * cos(v4_a))",
+  "v4_b": "v4_f - v4_a",
+  "v4_c": "90 - v4_f"
+ },
+ "design": {
+  "fixed": true,
+  "flexible": [
+   "bands",
+   "bands_far",
+   "elbow_bands",
+   "elbow_bands_far"
+  ]
+ },
+ "joints": {
+  "yaw": {
+   "sound": "motor"
+  },
+  "shoulder_pitch": {
+   "sound": "motor"
+  },
+  "elbow_pitch": {
+   "sound": "motor"
+  },
+  "wrist_pitch": {
+   "sound": "motor"
+  },
+  "wrist_roll": {
+   "sound": "motor"
+  },
+  "gripper": {
+   "sound": "motor"
+  },
+  "bolt_r": {
+   "start": -24.6,
+   "friction": "60 N"
+  },
+  "bolt_l": {
+   "start": -24.6,
+   "friction": "60 N"
+  }
+ },
+ "ropes": [
+  {
+   "path": [
+    [
+     "spool_low",
+     0,
+     0,
+     "spool_low.length - spool_low.cap - 5"
+    ],
+    [
+     "spool_high",
+     0,
+     0,
+     "spool_high.length - spool_high.cap - 5"
+    ]
+   ],
+   "color": "#5a5d61",
+   "d": 1.5,
+   "stiffness": "0.78 N/mm",
+   "length": 20
+  },
+  {
+   "path": [
+    [
+     "elbow_post",
+     0,
+     0,
+     "elbow_post.length - elbow_post.cap - 5"
+    ],
+    [
+     "elbow_spool",
+     0,
+     0,
+     "elbow_spool.length - elbow_spool.cap - 5"
+    ]
+   ],
+   "color": "#5a5d61",
+   "d": 1.5,
+   "stiffness": "0.33 N/mm",
+   "length": 1
+  }
+ ],
+ "grips": {
+  "can": {
+   "kind": "wrap",
+   "at": [
+    0,
+    0,
+    80
+   ],
+   "from": [
+    0,
+    -1,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  },
+  "glass": {
+   "kind": "wrap",
+   "at": [
+    0,
+    0,
+    60
+   ],
+   "from": [
+    0,
+    -1,
+    0
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "props": {
+  "table": {
+   "model": "desk",
+   "at": [
+    80,
+    "base_frame.ymax - 350",
+    -750
+   ],
+   "material": "oak"
+  },
+  "bench": {
+   "model": "workbench",
+   "at": [
+    -250,
+    1300,
+    -750
+   ]
+  },
+  "tools": {
+   "model": "tool_wall",
+   "at": [
+    -300,
+    1300,
+    300
+   ]
+  },
+  "printer": {
+   "model": "printer_3d",
+   "at": [
+    330,
+    960,
+    150
+   ]
+  },
+  "laptop": {
+   "model": "laptop",
+   "at": [
+    560,
+    -190,
+    0
+   ],
+   "turn": [
+    0,
+    0,
+    -28
+   ],
+   "fixed": true
+  },
+  "pens": {
+   "model": "pencil_cup",
+   "at": [
+    -430,
+    -20,
+    0
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   -24,
+   14
+  ],
+  "at": [
+   5,
+   -165,
+   105
+  ],
+  "span": 960
+ },
+ "scenes": [
+  {
+   "title": "Lift a can",
+   "seconds": 15.5,
+   "expect": [
+    "can on coaster",
+    "can stays upright",
+    "gripper fails at 3.8 s"
+   ],
+   "props": {
+    "can": {
+     "model": "can",
+     "size": [
+      0.8787878787878788,
+      0.8656716417910447,
+      1.2868852459016393
+     ],
+     "at": [
+      "335 * sin(38)",
+      "-335 * cos(38)",
+      0.2
+     ],
+     "turn": [
+      0,
+      0,
+      38
+     ],
+     "grams": "load",
+     "material": "Aluminum",
+     "color": "#2f7f8f"
+    },
+    "coaster": {
+     "at": [
+      "335 * sin(-38)",
+      "-335 * cos(-38)",
+      2
+     ],
+     "material": "Cork",
+     "fixed": true,
+     "shapes": [
+      {
+       "cylinder": [
+        104,
+        4
+       ],
+       "color": "#b98a57"
+      }
+     ]
+    }
+   },
+   "sliders": [
+    {
+     "name": "Can",
+     "id": "load",
+     "range": [
+      "15 g",
+      "700 g"
+     ],
+     "value": "380 g",
+     "step": "5 g",
+     "shownAs": "mass (g)",
+     "on": "can"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Shoulder torque (limit 2.94 N·m)",
+     "effort": "shoulder_pitch"
+    },
+    {
+     "name": "Elbow torque (limit 1.47 N·m)",
+     "effort": "elbow_pitch"
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": 0.1,
+     "drive": "shoulder_pitch",
+     "to": -15,
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 0,
+     "for": 0.1,
+     "drive": "elbow_pitch",
+     "to": 98,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 0,
+     "for": 0.1,
+     "drive": "wrist_pitch",
+     "to": 37,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 0,
+     "for": 0.1,
+     "drive": "yaw",
+     "to": 0,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 0,
+     "for": 0.1,
+     "drive": "wrist_roll",
+     "to": 0,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 0,
+     "for": 0.8,
+     "drive": "gripper",
+     "to": 73,
+     "hold": 999,
+     "most": "1.47 N·m",
+     "button": "Lift the can",
+     "restarts": true
+    },
+    {
+     "t": 0.3,
+     "for": 1.5,
+     "drive": "yaw",
+     "to": 38,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 0.3,
+     "for": 1.5,
+     "drive": "shoulder_pitch",
+     "to": "c3_a",
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 0.3,
+     "for": 1.5,
+     "drive": "elbow_pitch",
+     "to": "c3_b",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 0.3,
+     "for": 1.5,
+     "drive": "wrist_pitch",
+     "to": "c3_c",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 2.0,
+     "for": 0.7,
+     "drive": "shoulder_pitch",
+     "to": "c2_a",
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 2.0,
+     "for": 0.7,
+     "drive": "elbow_pitch",
+     "to": "c2_b",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 2.0,
+     "for": 0.7,
+     "drive": "wrist_pitch",
+     "to": "c2_c",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 2.7,
+     "for": 0.8,
+     "drive": "shoulder_pitch",
+     "to": "c0_a",
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 2.7,
+     "for": 0.8,
+     "drive": "elbow_pitch",
+     "to": "c0_b",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 2.7,
+     "for": 0.8,
+     "drive": "wrist_pitch",
+     "to": "c0_c",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 3.8,
+     "for": 1.0,
+     "drive": "gripper",
+     "to": 8,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 5.1,
+     "for": 1.0,
+     "drive": "shoulder_pitch",
+     "to": "c1_a",
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 5.1,
+     "for": 1.0,
+     "drive": "elbow_pitch",
+     "to": "c1_b",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 5.1,
+     "for": 1.0,
+     "drive": "wrist_pitch",
+     "to": "c1_c",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 6.3,
+     "for": 2.2,
+     "drive": "yaw",
+     "to": -38,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 8.9,
+     "for": 1.1,
+     "drive": "shoulder_pitch",
+     "to": "c4_a",
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 8.9,
+     "for": 1.1,
+     "drive": "elbow_pitch",
+     "to": "c4_b",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 8.9,
+     "for": 1.1,
+     "drive": "wrist_pitch",
+     "to": "c4_c",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 10.3,
+     "for": 0.8,
+     "drive": "gripper",
+     "to": 73,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 11.3,
+     "for": 0.8,
+     "drive": "shoulder_pitch",
+     "to": "c2_a",
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 11.3,
+     "for": 0.8,
+     "drive": "elbow_pitch",
+     "to": "c2_b",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 11.3,
+     "for": 0.8,
+     "drive": "wrist_pitch",
+     "to": "c2_c",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 12.1,
+     "for": 0.8,
+     "drive": "shoulder_pitch",
+     "to": "c3_a",
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 12.1,
+     "for": 0.8,
+     "drive": "elbow_pitch",
+     "to": "c3_b",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 12.1,
+     "for": 0.8,
+     "drive": "wrist_pitch",
+     "to": "c3_c",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 13.1,
+     "for": 1.4,
+     "drive": "shoulder_pitch",
+     "to": -15,
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 13.1,
+     "for": 1.4,
+     "drive": "elbow_pitch",
+     "to": 98,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 13.1,
+     "for": 1.4,
+     "drive": "wrist_pitch",
+     "to": 37,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 13.1,
+     "for": 1.4,
+     "drive": "yaw",
+     "to": 0,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 13.1,
+     "for": 1.4,
+     "drive": "wrist_roll",
+     "to": 0,
+     "hold": 999,
+     "most": "1.47 N·m"
+    }
+   ]
+  },
+  {
+   "title": "Move a glass",
+   "seconds": 15.5,
+   "expect": [
+    "glass on coaster",
+    "glass stays upright",
+    "gripper fails at 3.8 s"
+   ],
+   "props": {
+    "glass": {
+     "model": "tumbler",
+     "at": [
+      "335 * sin(-38)",
+      "-335 * cos(-38)",
+      0.2
+     ],
+     "grams": "300 g"
+    },
+    "coaster": {
+     "at": [
+      "335 * sin(38)",
+      "-335 * cos(38)",
+      2
+     ],
+     "material": "Cork",
+     "fixed": true,
+     "shapes": [
+      {
+       "cylinder": [
+        104,
+        4
+       ],
+       "color": "#b98a57"
+      }
+     ]
+    }
+   },
+   "camera": {
+    "from": [
+     24,
+     14
+    ],
+    "at": [
+     -5,
+     -165,
+     105
+    ],
+    "span": 960
+   },
+   "readouts": [
+    {
+     "name": "Shoulder torque (limit 2.94 N·m)",
+     "effort": "shoulder_pitch"
+    },
+    {
+     "name": "Elbow torque (limit 1.47 N·m)",
+     "effort": "elbow_pitch"
+    }
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "for": 0.1,
+     "drive": "shoulder_pitch",
+     "to": -15,
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 0,
+     "for": 0.1,
+     "drive": "elbow_pitch",
+     "to": 98,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 0,
+     "for": 0.1,
+     "drive": "wrist_pitch",
+     "to": 37,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 0,
+     "for": 0.1,
+     "drive": "yaw",
+     "to": 0,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 0,
+     "for": 0.1,
+     "drive": "wrist_roll",
+     "to": 0,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 0,
+     "for": 0.8,
+     "drive": "gripper",
+     "to": 73,
+     "hold": 999,
+     "most": "1.47 N·m",
+     "button": "Move the glass",
+     "restarts": true
+    },
+    {
+     "t": 0.3,
+     "for": 1.5,
+     "drive": "yaw",
+     "to": -38,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 0.3,
+     "for": 1.5,
+     "drive": "shoulder_pitch",
+     "to": "g3_a",
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 0.3,
+     "for": 1.5,
+     "drive": "elbow_pitch",
+     "to": "g3_b",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 0.3,
+     "for": 1.5,
+     "drive": "wrist_pitch",
+     "to": "g3_c",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 2.0,
+     "for": 0.7,
+     "drive": "shoulder_pitch",
+     "to": "g2_a",
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 2.0,
+     "for": 0.7,
+     "drive": "elbow_pitch",
+     "to": "g2_b",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 2.0,
+     "for": 0.7,
+     "drive": "wrist_pitch",
+     "to": "g2_c",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 2.7,
+     "for": 0.8,
+     "drive": "shoulder_pitch",
+     "to": "g0_a",
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 2.7,
+     "for": 0.8,
+     "drive": "elbow_pitch",
+     "to": "g0_b",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 2.7,
+     "for": 0.8,
+     "drive": "wrist_pitch",
+     "to": "g0_c",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 3.8,
+     "for": 1.0,
+     "drive": "gripper",
+     "to": 20,
+     "hold": 999,
+     "most": "0.6 N·m"
+    },
+    {
+     "t": 5.1,
+     "for": 1.0,
+     "drive": "shoulder_pitch",
+     "to": "g1_a",
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 5.1,
+     "for": 1.0,
+     "drive": "elbow_pitch",
+     "to": "g1_b",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 5.1,
+     "for": 1.0,
+     "drive": "wrist_pitch",
+     "to": "g1_c",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 6.3,
+     "for": 2.2,
+     "drive": "yaw",
+     "to": 38,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 8.9,
+     "for": 1.1,
+     "drive": "shoulder_pitch",
+     "to": "g4_a",
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 8.9,
+     "for": 1.1,
+     "drive": "elbow_pitch",
+     "to": "g4_b",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 8.9,
+     "for": 1.1,
+     "drive": "wrist_pitch",
+     "to": "g4_c",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 10.3,
+     "for": 0.8,
+     "drive": "gripper",
+     "to": 73,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 11.3,
+     "for": 0.8,
+     "drive": "shoulder_pitch",
+     "to": "g2_a",
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 11.3,
+     "for": 0.8,
+     "drive": "elbow_pitch",
+     "to": "g2_b",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 11.3,
+     "for": 0.8,
+     "drive": "wrist_pitch",
+     "to": "g2_c",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 12.1,
+     "for": 0.8,
+     "drive": "shoulder_pitch",
+     "to": "g3_a",
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 12.1,
+     "for": 0.8,
+     "drive": "elbow_pitch",
+     "to": "g3_b",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 12.1,
+     "for": 0.8,
+     "drive": "wrist_pitch",
+     "to": "g3_c",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 13.1,
+     "for": 1.4,
+     "drive": "shoulder_pitch",
+     "to": -15,
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 13.1,
+     "for": 1.4,
+     "drive": "elbow_pitch",
+     "to": 98,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 13.1,
+     "for": 1.4,
+     "drive": "wrist_pitch",
+     "to": 37,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 13.1,
+     "for": 1.4,
+     "drive": "yaw",
+     "to": 0,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 13.1,
+     "for": 1.4,
+     "drive": "wrist_roll",
+     "to": 0,
+     "hold": 999,
+     "most": "1.47 N·m"
+    }
+   ]
+  },
+  {
+   "title": "Camera view",
+   "seconds": 15.5,
+   "expect": [
+    "can on coaster",
+    "can stays upright",
+    "gripper fails at 3.8 s"
+   ],
+   "props": {
+    "can": {
+     "model": "can",
+     "size": [
+      0.8787878787878788,
+      0.8656716417910447,
+      1.2868852459016393
+     ],
+     "at": [
+      "345 * sin(50)",
+      "-345 * cos(50)",
+      0.2
+     ],
+     "turn": [
+      0,
+      0,
+      50
+     ],
+     "grams": "380 g",
+     "material": "Aluminum",
+     "color": "#2f7f8f"
+    },
+    "coaster": {
+     "at": [
+      "345 * sin(-50)",
+      "-345 * cos(-50)",
+      2
+     ],
+     "material": "Cork",
+     "fixed": true,
+     "shapes": [
+      {
+       "cylinder": [
+        104,
+        4
+       ],
+       "color": "#b98a57"
+      }
+     ]
+    },
+    "laptop": null,
+    "pens": null
+   },
+   "camera": {
+    "from": [
+     0,
+     89
+    ],
+    "at": [
+     0,
+     -200,
+     0
+    ],
+    "span": 816
+   },
+   "steps": [
+    {
+     "t": 0,
+     "for": 0.1,
+     "drive": "shoulder_pitch",
+     "to": -15,
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 0,
+     "for": 0.1,
+     "drive": "elbow_pitch",
+     "to": 98,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 0,
+     "for": 0.1,
+     "drive": "wrist_pitch",
+     "to": 37,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 0,
+     "for": 0.1,
+     "drive": "yaw",
+     "to": 0,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 0,
+     "for": 0.1,
+     "drive": "wrist_roll",
+     "to": 0,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 0,
+     "for": 0.8,
+     "drive": "gripper",
+     "to": 73,
+     "hold": 999,
+     "most": "1.47 N·m",
+     "button": "Run the camera test",
+     "restarts": true
+    },
+    {
+     "t": 0.3,
+     "for": 1.5,
+     "drive": "yaw",
+     "to": 50,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 0.3,
+     "for": 1.5,
+     "drive": "shoulder_pitch",
+     "to": "v3_a",
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 0.3,
+     "for": 1.5,
+     "drive": "elbow_pitch",
+     "to": "v3_b",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 0.3,
+     "for": 1.5,
+     "drive": "wrist_pitch",
+     "to": "v3_c",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 2.0,
+     "for": 0.7,
+     "drive": "shoulder_pitch",
+     "to": "v2_a",
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 2.0,
+     "for": 0.7,
+     "drive": "elbow_pitch",
+     "to": "v2_b",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 2.0,
+     "for": 0.7,
+     "drive": "wrist_pitch",
+     "to": "v2_c",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 2.7,
+     "for": 0.8,
+     "drive": "shoulder_pitch",
+     "to": "v0_a",
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 2.7,
+     "for": 0.8,
+     "drive": "elbow_pitch",
+     "to": "v0_b",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 2.7,
+     "for": 0.8,
+     "drive": "wrist_pitch",
+     "to": "v0_c",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 3.8,
+     "for": 1.0,
+     "drive": "gripper",
+     "to": 8,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 5.1,
+     "for": 1.0,
+     "drive": "shoulder_pitch",
+     "to": "v1_a",
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 5.1,
+     "for": 1.0,
+     "drive": "elbow_pitch",
+     "to": "v1_b",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 5.1,
+     "for": 1.0,
+     "drive": "wrist_pitch",
+     "to": "v1_c",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 6.3,
+     "for": 2.2,
+     "drive": "yaw",
+     "to": -50,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 8.9,
+     "for": 1.1,
+     "drive": "shoulder_pitch",
+     "to": "v4_a",
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 8.9,
+     "for": 1.1,
+     "drive": "elbow_pitch",
+     "to": "v4_b",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 8.9,
+     "for": 1.1,
+     "drive": "wrist_pitch",
+     "to": "v4_c",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 10.3,
+     "for": 0.8,
+     "drive": "gripper",
+     "to": 73,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 11.3,
+     "for": 0.8,
+     "drive": "shoulder_pitch",
+     "to": "v2_a",
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 11.3,
+     "for": 0.8,
+     "drive": "elbow_pitch",
+     "to": "v2_b",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 11.3,
+     "for": 0.8,
+     "drive": "wrist_pitch",
+     "to": "v2_c",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 12.1,
+     "for": 0.8,
+     "drive": "shoulder_pitch",
+     "to": "v3_a",
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 12.1,
+     "for": 0.8,
+     "drive": "elbow_pitch",
+     "to": "v3_b",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 12.1,
+     "for": 0.8,
+     "drive": "wrist_pitch",
+     "to": "v3_c",
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 13.1,
+     "for": 1.4,
+     "drive": "shoulder_pitch",
+     "to": -15,
+     "hold": 999,
+     "most": "2.94 N·m"
+    },
+    {
+     "t": 13.1,
+     "for": 1.4,
+     "drive": "elbow_pitch",
+     "to": 98,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 13.1,
+     "for": 1.4,
+     "drive": "wrist_pitch",
+     "to": 37,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 13.1,
+     "for": 1.4,
+     "drive": "yaw",
+     "to": 0,
+     "hold": 999,
+     "most": "1.47 N·m"
+    },
+    {
+     "t": 13.1,
+     "for": 1.4,
+     "drive": "wrist_roll",
+     "to": 0,
+     "hold": 999,
+     "most": "1.47 N·m"
+    }
+   ]
+  }
+ ]
+}

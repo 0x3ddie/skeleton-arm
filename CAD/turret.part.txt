@@ -1,0 +1,41 @@
+partdown 2
+// Turns on the horn of the base servo, inside the large bearing. It carries the two shoulder plates.
+part "Turret" {
+  material "PLA"
+  color "#f1ede4"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  use bearing = part("bearing.part")
+  param block: length = 26 in 24..40 "Height"
+  // z = 0 is the face of the servo horn
+  let ring_top = 7.375
+
+  // why: a printed hub comes out about 0.1 mm larger than drawn, and must still go into the bearing by hand
+  sketch hub_plan on xy { outline = circle(d: bearing.bore - 0.2) }
+  hub = extrude(hub_plan, ring_top)
+  // why: this edge is on the bed, where the first layer spreads
+  hub_entry = chamfer(edges(hub.start, hub.sides), 0.5)
+  // The collar rests on the inner ring of the bearing
+  sketch collar_plan on xz { half = polygon([[0, ring_top - 0.01], [22.2, ring_top - 0.01], [22.2, ring_top + 0.4], [24, ring_top + 2.2], [24, block], [0, block]]) }
+  collar = revolve(collar_plan, axis: y)
+  // Two flat sides for the shoulder plates
+  sketch flat_cut_plan on xy(block + 1) { outline = rect(80, 80) - rect(37.25, 80) }
+  flats = cut(flat_cut_plan, depth: block + 1 - ring_top - 3)
+
+  // Open middle, so a screwdriver reaches the horn screws
+  sketch cup_plan on xy(block) { outline = circle(d: 21) }
+  cup = cut(cup_plan, depth: block - 4.2)
+  // Windows save weight and let the cable through
+  sketch window_plan on xz { outline = rect(13, 10, center: [0, 18], corner: 2) }
+  windows = cut(window_plan)
+  horn_screws = hole(cup.floor, at: ring(center: [0, 0], d: 14, count: 4), d: 3.4)
+  horn_center = hole(cup.floor, at: [0, 0], d: 7)
+  frame right_side = place(origin: [18.625, 0, 20], z: [1, 0, 0], x: [0, 0, 1])
+  frame left_side = place(origin: [-18.625, 0, 20], z: [-1, 0, 0], x: [0, 0, 1])
+  pilots_right = hole(right_side, at: [[0, -9], [0, 9], [-1, 0]], d: 2.6, depth: 7)
+  pilots_left = hole(left_side, at: [[0, -9], [0, 9]], d: 2.6, depth: 7)
+  frame horn = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame horn_heads = axis(horn_screws, at: cup.floor)
+  frame print_bed = place(hub.start, at: [0, 0])
+}

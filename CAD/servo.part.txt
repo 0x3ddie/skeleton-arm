@@ -1,0 +1,49 @@
+partdown 2
+// The bought actuator. Sizes are from the outline drawing on the Waveshare ST3215 page. The split of the heights is from the Feetech STS3215 drawing.
+part "Servo ST3215 12 V" {
+  bought
+  designation "ST3215 serial bus servo, 12 V, 30 kg.cm (also sold as Feetech STS3215-C018)"
+  material "Glass-filled nylon" (density: 0.0014 g/mm3)
+  color "#5c6066"
+  // why: 55 g is the bare servo. 69 g includes both horns, the screws and a cable, so the loads are not too low.
+  mass 69 g
+  // z = 0 is the reference that the printed pockets use. The case steps lie at 15.1 and -16.9.
+  // Case around the output shaft, 29 mm thick
+  sketch case_plan on xy(-15.4) { outline = rect(45.22, 24.72, center: [12.5, 0], corner: 2.5) }
+  case = extrude(case_plan, 29)
+  // The rear of the case is 32 mm thick: 1.5 mm more on each side
+  sketch top_plan on xy(13.5) { outline = rect(27, 24.72, center: [21.61, 0], corner: 2.5) }
+  top_step = extrude(top_plan, 1.6)
+  sketch low_plan on xy(-15.3) { outline = rect(27, 24.72, center: [21.61, 0], corner: 2.5) }
+  low_step = extrude(low_plan, 1.6, down: true)
+  // Label plate and rear hump, 35 mm in total. The hump is 18.2 mm wide.
+  sketch label_plan on xy(15) { outline = rect(23.6, 14.2, center: [22, 0], corner: 1) }
+  label_plate = extrude(label_plan, 1.25)
+  sketch hump_plan on xz(-9.1) { outline = polygon([[16.3, -16.8], [16.3, -16.9], [20, -18.75], [29.9, -18.75], [29.9, -16.8]]) }
+  hump = extrude(hump_plan, 18.2)
+  // Two 3-pin sockets for the chained cables
+  sketch socket_plan on xy(-12.9) { outline = rect(4.7, 21, center: [13.95, 0]) }
+  sockets = cut(socket_plan, depth: 4.1)
+  // Case holes for M2 self-tapping screws. The rear pair is not at the same place on the two sides.
+  horn_side_holes = hole(top_step.end, at: mirrored([[8.3, 10.25], [29, 10.25]], across: x), d: 1.6, depth: 5)
+  cable_side_holes = hole(low_step.end, at: mirrored([[8.3, 10.25], [32.75, 10.25]], across: x), d: 1.6, depth: 5)
+  // Output horn and idler horn, 37.25 mm over both
+  sketch drive_hub_plan on xy(13.5) { outline = circle(d: 9) }
+  drive_hub = extrude(drive_hub_plan, 2.2)
+  sketch horn_plan on xy(15.525) { outline = circle(d: 19.2) }
+  horn = extrude(horn_plan, 2.5)
+  sketch idle_hub_plan on xy(-15.3) { outline = circle(d: 9) }
+  idle_hub = extrude(idle_hub_plan, 2, down: true)
+  sketch idler_plan on xy(-17.125) { outline = circle(d: 19.2) }
+  idler = extrude(idler_plan, 2.1, down: true)
+  // Four M3 threads in each horn on a 14 mm circle
+  horn_threads = hole(horn.end, at: ring(center: [0, 0], d: 14, count: 4), thread: "M3", depth: 2.4)
+  idler_threads = hole(idler.end, at: ring(center: [0, 0], d: 14, count: 4), thread: "M3", depth: 2)
+  color horn.end "#c9ccd0"
+  color horn.sides "#c9ccd0"
+  color idler.end "#c9ccd0"
+  color idler.sides "#c9ccd0"
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame drive = place(origin: [0, 0, 18.025], z: [0, 0, 1], x: [1, 0, 0])
+  frame idle = place(origin: [0, 0, -19.225], z: [0, 0, -1], x: [1, 0, 0])
+}

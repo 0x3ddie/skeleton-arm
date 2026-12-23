@@ -1,0 +1,83 @@
+partdown 2
+// Flat side plate of a link. The upper arm and the forearm each use two of them.
+part "Arm plate" {
+  material "PLA"
+  color "#f1ede4"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  or made by "CNC router", material "Birch plywood"
+  // Side 0 is the horn side of the servo, side 1 its cable side
+  param side: count = 0 in 0..1
+  param reach: length = 130 in 95..160 "Length between the joints"
+  param t: length = 6.2 in 4.2..6.2 "Plate thickness"
+  param bar_1: length = 32 in 30..40 "First cross bar"
+  param bar_2: length = 80 in 54..100 "Second cross bar"
+  param neck: length = 15 in 12..15 "Half width at the first joint"
+  let pad = [3.5, 1.7][side]
+  let rear = [29, 32.75][side]
+  // why: with these pads the two horns lie 0.6 mm toward the cable side of the plates, so the next link does too
+  let horn_z = -18.625 - [0.6, -0.6][side]
+
+  // why: the first joint can fold to 95 deg with a neck of 15, and to 100 deg with 13.2. The cable side stays at 11.2, for the plugs.
+  let w1 = [neck, 11.2][side]
+  // why: the back of the neck can be wider, because the joint folds less that way. This makes the plate stiffer.
+  let back = [16.5, 11.2][side]
+  let half = 17
+  let end = reach - 38.5
+  let a1 = bar_1 + 7.5
+  let a2 = bar_2 - 6.5
+  sketch plan on xy {
+    root_disc = circle(r: w1 - 0.2)
+    body = polygon([[0, -back + 0.5], [0, w1 - 0.5], [20, w1], [26, half], [reach - 17, half], [reach - 17, -half], [26, -half], [20, -back]])
+    // Openings between the ribs, with a diagonal in each
+    bay_1 = rect(a2 - a1, 16, center: [(a1 + a2) / 2, 0], corner: 2)
+    diagonal = stroke([[a1 - 2, -12], [(a1 + a2) / 2, 12], [a2 + 2, -12]], width: 4.6)
+    // Only the cable side is open behind the servo. The horn side stays closed, because it carries the torque.
+    channel = rect(25, 15.2, center: [reach - [-40, 26.5][side], 0], corner: 0.4)
+    // why: room for the cable plugs of the servo at this joint, when the joint folds to 100 deg. Only on the cable side.
+    plug_room = move(polygon([[-4, -11.4], [0, -10.7], [12.2, -8.6], [15, -11.8], [15, -14], [-4, -14]]), by: [[900, 0][side], 0])
+    outline = root_disc + round(body, 2) - (bay_1 - diagonal) - channel - plug_room
+  }
+  plate = extrude(plan, t)
+
+  // Pocket for the servo: pads against its case, and walls beside it that take its torque
+  sketch wall_plan on xy {
+    // why: one plate can take all of the wrist torque if the other pocket is loose, and thinner walls then sheared off in the stress test
+    // The two cut corners clear the next link when this joint folds to 100 deg
+    outer = polygon([[reach - 41.5, -19], [reach - 18.5, -19], [reach - 17, -17.5], [reach - 17, 17.5], [reach - 18.5, 19], [reach - 41.5, 19]])
+    pocket = rect(21.7, 25.05, center: [reach - 24.35, 0])
+    way = rect(12, 15.2, center: [reach - [70, 39][side], 0])
+    outline = outer - pocket - way
+  }
+  sketch step_plan on xy {
+    outline = rect(24.5, 34, center: [reach - 29.25, 0]) - rect(24.5, [17, 15.2][side], center: [reach - [23, 29.25][side], 0])
+  }
+  servo_pads = extrude(step_plan, pad, down: true)
+  // why: on the horn side the pocket keeps a thick floor, because a deep one peeled apart in the stress test
+  sketch floor_plan on xy(0.5) { outline = rect(24.5, 33, center: [reach - 29.25, 0]) - rect(60, 15.2, center: [reach + [80, -20][side], 0]) }
+  pocket_floor = extrude(floor_plan, [2.4, 2][side], down: true)
+  servo_walls = extrude(wall_plan, pad + 5.5, down: true)
+  // Room for the hump on the cable side of the case, which is 18.2 mm wide. On the horn side this cut is empty.
+  sketch hump_plan on xy([-2, 0.5][side]) { outline = rect([10, 15.3][side], [10, 19][side], center: [reach - [23, 22.65][side], 0], corner: 0.4) }
+  hump_room = cut(hump_plan, depth: 2.5)
+  // why: the rear case holes are 29 mm from the shaft on the horn side, and 32.75 mm on the cable side
+  servo_screws = hole(plate.top, at: [[reach - rear, -10.25], [reach - rear, 10.25]], d: 2.3, counterbore_d: 4.6, counterbore_depth: t + pad - 3)
+  horn_screws = hole(plate.top, at: ring(center: [0, 0], d: 14, count: 4), d: 3.4)
+  horn_center = hole(plate.top, at: [0, 0], d: 6)
+  bar_screws = hole(plate.top, at: [[bar_1, -4.5], [bar_1, 4.5], [bar_2, -4.5], [bar_2, 4.5]], d: 3.4)
+
+  // The root and tip frames lie midway between the two plates
+  frame root = place(origin: [0, 0, -18.625], z: [0, 0, 1 - 2 * side], x: [1, 0, 0])
+  frame bar_seat_1 = place(origin: [bar_1, 0, -18.625], z: [0, 0, 1 - 2 * side], x: [1, 0, 0])
+  frame bar_seat_2 = place(origin: [bar_2, 0, -18.625], z: [0, 0, 1 - 2 * side], x: [1, 0, 0])
+  frame horn_heads = axis(horn_screws, at: plate.top)
+  frame bar_heads = axis(bar_screws, at: plate.top)
+  // The post for the elbow bands takes the place of one screw of the first bar
+  frame post_seat = place(origin: [bar_1, 4.5, t], z: [0, 0, 1], x: [1, 0, 0])
+  frame lever_seat = place(origin: [0, 0, t], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo_heads = axis(servo_screws, at: plate.top)
+  frame tip = place(origin: [reach, 0, horn_z], z: [0, 0, 1 - 2 * side], x: [1, 0, 0])
+  frame servo_seat = place(origin: [reach, 0, -18.625], z: [0, 0, 1 - 2 * side], x: [-1, 0, 0])
+  frame print_bed = place(plate.top, at: [0, 0])
+}

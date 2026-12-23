@@ -1,0 +1,11 @@
+partdown 2
+part "Grip pad" {
+  bought
+  designation "Self-adhesive rubber strip, 2 mm thick, 25 mm wide, cut to 24 x 30 mm"
+  material "Rubber" (density: 0.0012 g/mm3)
+  color "#5a5d61"
+  sketch plan on xy { outline = rect(30, 24, corner: 1) }
+  pad = extrude(plan, 2)
+  frame seat = place(pad.bottom, at: [0, 0])
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

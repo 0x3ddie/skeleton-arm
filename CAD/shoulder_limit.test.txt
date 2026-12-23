@@ -1,0 +1,63 @@
+{
+ "title": "Shoulder at torque limit",
+ "format": "2.126",
+ "target": 2,
+ "maxDeflection_mm": 2,
+ "body": "shoulder_in",
+ "dependsOn": [
+  "shoulder_in",
+  "shoulder_servo_2",
+  "shoulder_spacer",
+  "outrigger"
+ ],
+ "partMaterial": "PLA",
+ "partMade": {
+  "formedBy": "",
+  "others": "dz1s2x12166136261:03b7a,067zc,3ndkd,3q58k,3ujvs,4h9r5 9ofpu c6uyd 0.483 404000 105.7 115.7 38.5 26.8,4iv5w,55jh5 fm6ii ic1n1 0.0289 74700 0 18.5 0 -20.7,568hp vo82m 0yurg 0.00484 4130 0 0 0 8.5,5fxfe,5rcri,7fh8j,bvlgv,by65e,cx4t2,czyni,ed0ia,jcxzl,k78i2,kljvn,kqswl,lb1tb,lxf9r,mpdrh,nke8d,nsl74,orh47,qusya,rxdhb,svprk,w8497,wrsut 4jnhu 7sonu 0.00903 20500 16.7 18.5 0 35.2,x90z3,yjudy,yvlsk",
+  "touchedWhenRun": [0.47,1,1],
+  "ranOn": "dz1s2x12166136261z 2588369802 413752417 [1,0,0] 1632927089 2"
+ },
+ "partBox": [
+  [-8,-17,-9],
+  [45,17,4.2]
+ ],
+ "partUp": [1,0,0],
+ "down": [-1,0,0],
+ "seconds": 60,
+ "allowances": [
+  {
+   "name": "at 45 °C, beside a warm servo",
+   "strength": 0.65,
+   "stiffness": 0.8
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Foot screws",
+   "faces": [
+    "foot_screws hole [0,0,-1] from [-1.7,7.3,0] to [1.7,10.7,4.2] 0t7z-o4ff-314-x2ll-@6tig",
+    "foot_screws hole [0,0,-1] from [-1.7,-10.7,0] to [1.7,-7.3,4.2] 0t7z-m3x4-314-2nb0-@5273"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Servo, top",
+   "faces": [
+    "servo_walls flat [0,-1,0] from [26.8,12.53,-9] to [45,12.53,-3.5] 0t7z-ahhc-100-zo74-@zvfz"
+   ],
+   "spot": [42.5,12.53,-4.5],
+   "newtons": [0,101,0],
+   "supports": false
+  },
+  {
+   "name": "Servo, low",
+   "faces": [
+    "servo_walls flat [0,1,0] from [26.8,-12.53,-9] to [45,-12.53,-3.5] 0t7z-s0yb-100-yryj-@j66x"
+   ],
+   "spot": [28,-12.53,-4.5],
+   "newtons": [0,-101,0],
+   "supports": false
+  }
+ ]
+}

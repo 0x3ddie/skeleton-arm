@@ -1,0 +1,17 @@
+partdown 2
+// Keeps the gripper links on the pins of the fingers. It goes under the head of the screw.
+part "Pin cap" {
+  material "PLA"
+  color "#ee6c2b"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  // why: a normal M3 washer is smaller than the hole of the link, so the link could come off
+  param size: length = 11.5 in 10..12 "Diameter"
+  param t: length = 1.8 in 1.4..2.4 "Thickness"
+  sketch plan on xy { outline = circle(d: size) }
+  body = extrude(plan, t)
+  screw = hole(body.top, at: [0, 0], d: 3.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

@@ -1,0 +1,36 @@
+partdown 2
+// Flat side plate of the hand. The right and the left plate are the same part, turned over.
+part "Hand plate" {
+  material "PLA"
+  color "#f1ede4"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  or made by "CNC router", material "Birch plywood"
+  param servo_x: length = 42 in 42..60 "Wrist axis to roll servo"
+  param t: length = 4.2 in 3.4..6 "Plate thickness"
+  let front = servo_x + 18.3
+
+  sketch plan on xy {
+    root_disc = circle(r: 11)
+    // why: narrow up to x = 21, so that the wrist can fold to 95 deg
+    body = polygon([[0, 10.5], [20, 11.5], [front, 12.5], [front, -35], [front - 9, -35], [21, -13], [0, -10.5]])
+    bay = polygon([[22, 5], [front - 14.5, 5.5], [front - 14.5, -24], [22, -8]], corner: 2)
+    brace = stroke([[20, -8], [front - 12, 8]], width: 4.5)
+    outline = root_disc + round(body, 2.5) - (bay - brace)
+  }
+  plate = extrude(plan, t)
+  horn_screws = hole(plate.top, at: ring(center: [0, 0], d: 14, count: 4), d: 3.4)
+  horn_center = hole(plate.top, at: [0, 0], d: 7)
+  mount_screws = hole(plate.top, at: [[servo_x + 9, 0], [servo_x + 9, -26]], d: 3.4)
+
+  // The same plate seen from its two faces
+  frame root_r = place(origin: [0, 0, -18.625], z: [0, 0, 1], x: [1, 0, 0])
+  frame root_l = place(origin: [0, 0, t + 18.625], z: [0, 0, 1], x: [1, 0, 0])
+  frame roll_seat = place(origin: [servo_x, 0, -18.625], z: [1, 0, 0], x: [0, 0, 1])
+  frame horn_heads_r = axis(horn_screws, at: plate.top)
+  frame horn_heads_l = axis(horn_screws, at: plate.bottom)
+  frame mount_heads_r = axis(mount_screws, at: plate.top)
+  frame mount_heads_l = axis(mount_screws, at: plate.bottom)
+  frame print_bed = place(plate.bottom, at: [0, 0])
+}

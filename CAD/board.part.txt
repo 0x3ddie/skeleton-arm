@@ -1,0 +1,30 @@
+partdown 2
+// Sizes are from the Waveshare page: 42 x 33 mm, holes 37 x 28 mm.
+part "Servo adapter board" {
+  bought
+  designation "Waveshare Bus Servo Adapter (A), SKU 25514"
+  material "FR4" (density: 0.00185 g/mm3)
+  color "#4f6b5c"
+  mass 20 g
+  sketch pcb_plan on xy { outline = rect(42, 33, corner: 3) }
+  pcb = extrude(pcb_plan, 1.6)
+  mounts = hole(pcb.top, at: grid(center: [0, 0], count: [2, 2], step: [37, 28]), d: 2.5)
+  // rough: connector places are read from the product photos
+  sketch jack_plan on xy(1.5) { outline = rect(9, 14, center: [-11.8, 9.6]) }
+  jack = extrude(jack_plan, 11)
+  sketch terminal_plan on xy(1.5) { outline = rect(10, 8, center: [-2, 12]) }
+  terminal = extrude(terminal_plan, 10)
+  sketch usb_plan on xy(1.5) { outline = rect(9, 7.4, center: [9.5, 13.3], corner: 1) }
+  usb = extrude(usb_plan, 3.2)
+  sketch ports_plan on xy(1.5) { a = rect(10, 5.8, center: [-8, -13]) 
+    b = rect(10, 5.8, center: [4, -13]) }
+  ports = extrude(ports_plan, 7)
+  color terminal.sides "#5fae6b"
+  color terminal.end "#5fae6b"
+  color usb.sides "#c9ccd0"
+  color usb.end "#c9ccd0"
+  color ports.sides "#e8e0cc"
+  color ports.end "#e8e0cc"
+  frame heads = axis(mounts, at: pcb.top)
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,26 @@
+partdown 2
+// Second link of the gripper with its gear. The drive crank turns it on a pin.
+part "Idle crank" {
+  material "PLA"
+  color "#f1ede4"
+  made by print(walls: 4, infill: 60)
+  or made by print(walls: 4, infill: 60), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  param reach: length = 42 in 28..46 "Link length"
+  let t = 4.2
+  sketch plan on xy {
+    teeth = gear(16, module: 1.5, backlash: 0.25, pressure_angle: 25 deg, turn: 11.25 deg)
+    arm = slot(from: [0, 0], to: [reach, 0], width: 12.4, end_width: 12.4)
+    outline = teeth + arm
+  }
+  body = extrude(plan, t)
+  // why: two printed parts need 0.2 mm on each side to turn, and with 0.1 mm they jam
+  pin_holes = hole(body.top, at: [0, 0], d: 8.4)
+  tip_hole = hole(body.top, at: [reach, 0], d: 7.9)
+  // why: these edges are on the bed, where the first layer spreads
+  pin_edges = chamfer(edges(body.bottom, pin_holes), 0.4)
+  tip_edge = chamfer(edges(body.bottom, tip_hole), 0.4)
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tip = place(origin: [reach, 0, t], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

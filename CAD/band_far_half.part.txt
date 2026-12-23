@@ -1,0 +1,18 @@
+partdown 2
+// rough: the other half of the rubber bands. It goes round the post on the lever.
+part "Balance bands, far half" {
+  bought
+  param half: length = 37 in 25..70 "Length of this half"
+  param thick: length = 3 in 0.8..4 "Thickness of the stack"
+  designation ""
+  material "Natural rubber" (density: 0.00095 g/mm3)
+  color "#5a5d61"
+  sketch plan on xy(-3.2) {
+    outer = slot(from: [0, 0], to: [half + 20, 0], width: 8.1 + 2 * thick)
+    inner = slot(from: [0, 0], to: [half + 40, 0], width: 8.1)
+    rest = rect(80, 40, center: [half + 40, 0])
+    outline = outer - inner - rest
+  }
+  loop = extrude(plan, 3.15)
+  frame eye = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

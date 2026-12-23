@@ -1,0 +1,19 @@
+partdown 2
+// Outline from the MEAN WELL GST60A data: 125 x 50 x 31.5 mm. All mains parts stay in its sealed case.
+part "12 V 5 A desktop supply" {
+  bought
+  designation "MEAN WELL GST60A12-P1J, 12 V 5 A, 5.5 x 2.1 mm plug"
+  material "Polycarbonate" (density: 0.0012 g/mm3)
+  color "#5a5d61"
+  mass 300 g
+  sketch plan on xy { outline = rect(50, 125, corner: 5) }
+  case = extrude(plan, 31.5)
+  rims = fillet(edges(case.top, case.sides), 2.5)
+  sketch inlet_plan on case.back { outline = rect(27.5, 20, center: [0, 15.7], corner: 3) }
+  inlet = cut(inlet_plan, depth: 14)
+  sketch pins_plan on inlet.floor { outline = repeat(rect(2, 4), at: [[-7, 14], [0, 18], [7, 14]]) }
+  pins = extrude(pins_plan, 10)
+  sketch cable_plan on case.front { outline = circle(d: 7, center: [0, 15.7]) }
+  strain_relief = extrude(cable_plan, 4)
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

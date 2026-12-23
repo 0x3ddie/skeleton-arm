@@ -1,0 +1,20 @@
+partdown 2
+// Joins two side plates. The cables go through its window. All links use the same bar.
+part "Cross bar" {
+  material "PLA"
+  color "#ee6c2b"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  param gap: length = 37.25 "Distance between the plates"
+  sketch plan on yz {
+    outline = rect(17, gap, corner: 1.5) - rect(9, gap - 16.4, corner: 2)
+  }
+  bar = extrude(plan, 7, both: true)
+  frame right_side = place(origin: [0, 0, gap / 2], z: [0, 0, 1], x: [1, 0, 0])
+  frame left_side = place(origin: [0, 0, -gap / 2], z: [0, 0, -1], x: [1, 0, 0])
+  pilots_right = hole(right_side, at: [[0, -4.5], [0, 4.5]], d: 2.6, depth: 7)
+  pilots_left = hole(left_side, at: [[0, -4.5], [0, 4.5]], d: 2.6, depth: 7)
+  frame middle = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(bar.start, at: [0, 0])
+}

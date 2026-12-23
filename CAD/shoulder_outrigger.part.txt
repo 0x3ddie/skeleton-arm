@@ -1,0 +1,30 @@
+partdown 2
+// Holds the second shoulder servo beside the first one. Two long screws take it off together with its servo.
+part "Shoulder outrigger" {
+  material "PLA"
+  color "#f1ede4"
+  made by print(walls: 5, infill: 60)
+  or made by print(walls: 5, infill: 60), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  use plate = part("shoulder_plate.part", side: 1)
+  // The second servo sits between this plate and a shoulder plate. The foot sets their distance.
+  param tower: length = 37.25 in 36..39 "Height of the foot"
+  let t = 4.2
+  let shaft = 62
+  body = import(plate)
+  sketch foot_plan on xy(1) { outline = rect(16, 30, corner: 3) }
+  foot = extrude(foot_plan, tower + 1, down: true)
+  // A brace stops the foot from twisting under the torque of the servo
+  sketch brace_plan on xz(-2.5) { outline = polygon([[7, 1], [20.6, 1], [20.6, -3], [7, -24]]) }
+  brace = extrude(brace_plan, 5, down: true)
+  frame outside = place(origin: [0, 0, t], z: [0, 0, 1], x: [1, 0, 0])
+  screw_ways = hole(outside, at: [[0, -9], [0, 9]], d: 6.6, depth: t + tower - 6.5)
+  foot_screws = hole(outside, at: [[0, -9], [0, 9]], d: 3.4)
+  frame tower_foot = place(origin: [0, 0, -tower], z: [0, 0, 1], x: [1, 0, 0])
+  frame foot_heads = spin(place(origin: [0, 9, 6.5 - tower], z: [0, 0, 1], x: [1, 0, 0]), count: 2, about: z)
+  frame plate_seat = place(origin: [0, 0, -tower], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo_heads_1 = place(origin: [shaft - 32.75, -10.25, t], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo_heads_2 = place(origin: [shaft - 32.75, 10.25, t], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo_seat = place(origin: [shaft, 0, -18.625], z: [0, 0, -1], x: [-1, 0, 0])
+  frame print_bed = place(body.top, at: [20, 0])
+}

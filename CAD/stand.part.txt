@@ -1,0 +1,58 @@
+partdown 2
+// Ring on four legs. The base servo hangs under it, and the ring holds the large bearing.
+part "Stand" {
+  material "PLA"
+  color "#f1ede4"
+  made by print(walls: 4, infill: 20)
+  or made by print(walls: 4, infill: 20), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  use bearing = part("bearing.part")
+  param leg: length = 10 in 8..14 "Leg width"
+  // z = 0 is the top of the base frame
+  let servo_top = 33.725
+  let seat_z = 37
+  let top_z = seat_z + bearing.width
+
+  sketch ring_plan on xy(servo_top) {
+    ring = circle(d: 71)
+    ears = repeat(rect(leg, leg, corner: 2), at: mirrored([[27, 28]], across: both))
+    outline = round(ring + ears, 2)
+  }
+  ring = extrude(ring_plan, top_z - servo_top)
+  sketch leg_plan on xy { outline = repeat(rect(leg, leg, corner: 2), at: mirrored([[27, 28]], across: both)) }
+  legs = extrude(leg_plan, top_z)
+
+  // Pocket for the bearing, and the opening for the turret
+  // why: a printed hole comes out about 0.1 mm smaller than drawn, and with 0.15 mm the bearing would not go in from a tight printer
+  sketch seat_plan on xy(top_z) { outline = circle(d: bearing.outer + 0.25) }
+  bearing_pocket = cut(seat_plan, depth: bearing.width)
+  // why: a 2 mm ledge and then a slope, so that the ring prints upside down with no supports
+  sketch room_plan on xz { half = polygon([[0, seat_z + 0.1], [24.1, seat_z + 0.1], [24.1, seat_z], [21.8, seat_z - 1.4], [21.8, servo_top - 0.1], [0, servo_top - 0.1]]) }
+  turret_room = cut(room_plan, axis: y)
+
+  // Room for the label plate of the servo
+  sketch label_plan on xy(servo_top + 1.6) { outline = rect(17, 26, center: [0, 22.3], corner: 1) }
+  label_room = cut(label_plan, depth: 1.6)
+
+  // Two walls hold the servo against its own torque
+  sketch wall_plan on xy(servo_top + 0.5) { outline = rect(3.4, 14, center: [14.23, 24.5]) + rect(3.4, 14, center: [-14.23, 24.5]) }
+  servo_walls = extrude(wall_plan, 12.5, down: true)
+  // why: this edge is on the bed, where the first layer spreads
+  bearing_entry = chamfer(edges(ring.end, bearing_pocket.walls), 0.4)
+  // Screws from above hold the servo. Their heads sit below the bearing's top face.
+  frame top_face = place(origin: [0, 0, top_z], z: [0, 0, 1], x: [1, 0, 0])
+  servo_screws = hole(top_face, at: [[-10.25, 29], [10.25, 29]], d: 2.3, counterbore_d: 4.6, counterbore_depth: top_z - servo_top - 3)
+  // Pilots for three screws whose washers hold the bearing down
+  // why: they go through, because the screw is 9.5 mm deep and met the floor of a 9 mm hole before its washer was tight
+  bearing_screws = hole(top_face, at: ring(center: [0, 0], d: 57.2, count: 3, start: -90 deg), d: 2.6)
+  // Pilots in the feet
+  foot_pilots = hole(legs.start, at: mirrored([[27, 28]], across: both), d: 2.6, depth: 8)
+
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo_seat = place(origin: [0, 0, servo_top - 15.125], z: [0, 0, 1], x: [0, 1, 0])
+  frame bearing_seat = place(origin: [0, 0, seat_z], z: [0, 0, 1], x: [1, 0, 0])
+  frame yaw = place(origin: [0, 0, servo_top + 2.9], z: [0, 0, 1], x: [1, 0, 0])
+  frame ring_heads = axis(bearing_screws, at: ring.end)
+  frame servo_heads = axis(servo_screws, at: ring.end)
+  frame print_bed = place(ring.end, at: [0, 0])
+}

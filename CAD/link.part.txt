@@ -1,0 +1,21 @@
+partdown 2
+// Outer link of the gripper. It keeps the finger parallel.
+part "Gripper link" {
+  material "PLA"
+  color "#f1ede4"
+  made by print(walls: 4, infill: 60)
+  or made by print(walls: 4, infill: 60), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  param reach: length = 42 in 28..46 "Link length"
+  let t = 4.2
+  sketch plan on xy { outline = circle(d: 10.4) + circle(d: 12.4, center: [reach, 0]) + rect(reach, 7, center: [reach / 2, 0]) }
+  body = extrude(plan, t)
+  // why: two printed parts need 0.2 mm on each side to turn, and with 0.1 mm they jam
+  base_hole = hole(body.top, at: [0, 0], d: 6.4)
+  tip_hole = hole(body.top, at: [reach, 0], d: 7.9)
+  // why: these edges are on the bed, where the first layer spreads
+  base_edge = chamfer(edges(body.bottom, base_hole), 0.4)
+  tip_edge = chamfer(edges(body.bottom, tip_hole), 0.4)
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

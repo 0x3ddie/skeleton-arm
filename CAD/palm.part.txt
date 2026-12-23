@@ -1,0 +1,60 @@
+partdown 2
+// Base plate of the gripper. Its wall sits on the roll horn, and the gripper servo hangs under it.
+part "Gripper base" {
+  material "PLA"
+  color "#f1ede4"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  // x = 0 is the roll horn, y is the opening direction, z = 0 the middle of the gripper servo
+  param grip_z: length = 30.5 in 30..33 "Servo to grip center"
+  let servo_x = 21.5
+  let low = 15.125
+  let t = 3.2
+  let rest = 20.1
+  let pin_top = 24.75
+  // why: this place keeps the links apart when the gripper is fully open
+  let far = [servo_x - 9, 31]
+
+  sketch base_plan on xy(low) {
+    plate = polygon([[2, -14], [7.5, -36.5], [18, -36.5], [33.5, -22], [33.5, 22], [18, 36.5], [7.5, 36.5], [2, 14]], corner: [1, 4, 4, 4, 4, 4, 4, 1])
+    outline = plate - circle(d: 22, center: [servo_x, 12])
+  }
+  base = extrude(base_plan, t)
+  // Wall on the horn of the roll servo
+  sketch wall_plan on yz(2) {
+    disc = circle(r: 12.5, center: [0, grip_z])
+    foot = polygon([[-14, low], [14, low], [12.5, grip_z], [-12.5, grip_z]])
+    outline = disc + foot
+  }
+  wall = extrude(wall_plan, 4.2)
+  sketch boss_plan on yz(0) { outline = circle(r: 10.5, center: [0, grip_z]) }
+  boss = extrude(boss_plan, 2.5)
+  foot_corner = fillet(edges(near: [6.2, 0, low + t]), 1)
+  frame wall_front = place(origin: [6.2, 0, grip_z], z: [1, 0, 0], x: [0, 1, 0])
+  horn_screws = hole(wall_front, at: ring(center: [0, 0], d: 14, count: 4), d: 3.4, counterbore_d: 6.4, counterbore_depth: 2)
+  horn_center = hole(wall_front, at: [0, 0], d: 7)
+
+  // Pins for the second gear and the two outer links
+  sketch shoulder_plan on base.end { outline = circle(d: 12, center: [servo_x, -12]) + circle(d: 9.5, center: far) + circle(d: 9.5, center: [far[0], -far[1]]) }
+  shoulders = extrude(shoulder_plan, rest - low - t)
+  sketch pin_plan on xy(rest - 0.1) { outline = circle(d: 8, center: [servo_x, -12]) + circle(d: 6, center: far) + circle(d: 6, center: [far[0], -far[1]]) }
+  pins = extrude(pin_plan, pin_top - rest + 0.1)
+  cover_pilots = hole(pins.end, at: [[servo_x, -12], far, [far[0], -far[1]]], d: 2.6, depth: 7.6)
+
+  // Room for the label plate of the servo, and its four screws
+  sketch label_plan on xy(low + 1.5) { outline = rect(17, 25, center: [servo_x, -10.3]) }
+  label_room = cut(label_plan, depth: 1.5)
+  servo_screws = hole(base.end, at: [[servo_x - 10.25, 3.7], [servo_x + 10.25, 3.7], [servo_x - 10.25, -17], [servo_x + 10.25, -17]], d: 2.3)
+
+  frame roll = place(origin: [0, 0, grip_z], z: [1, 0, 0], x: [0, -1, 0])
+  frame servo_seat = place(origin: [servo_x, 12, 0], z: [0, 0, 1], x: [0, -1, 0])
+  frame pivot_a = place(origin: [servo_x, 12, rest + 0.15], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot_b = place(origin: [servo_x, -12, rest + 0.15], z: [0, 0, 1], x: [1, 0, 0])
+  frame outer_a = place(origin: [far[0], far[1], rest + 0.15], z: [0, 0, 1], x: [1, 0, 0])
+  frame outer_b = place(origin: [far[0], -far[1], rest + 0.15], z: [0, 0, 1], x: [1, 0, 0])
+  frame cover_seat = place(origin: [servo_x, 0, pin_top], z: [0, 0, 1], x: [1, 0, 0])
+  frame horn_heads = axis(horn_screws, at: wall.end)
+  frame servo_heads = axis(servo_screws, at: base.end)
+  frame print_bed = place(base.start, at: [0, 0])
+}

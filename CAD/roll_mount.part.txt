@@ -1,0 +1,30 @@
+partdown 2
+// Front frame of the hand. The roll servo is screwed to its back.
+part "Roll mount" {
+  material "PLA"
+  color "#ee6c2b"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  param t: length = 3.2 in 2.8..3.6 "Face thickness"
+  // z = 0 is the middle of the servo
+  let back = 15.125
+  sketch face_plan on xy(back) {
+    face = rect(37.25, 47.5, center: [0, 11.25], corner: 2)
+    outline = face - circle(d: 22) - rect(17, 24.6, center: [0, 22.2], corner: 1)
+  }
+  face = extrude(face_plan, t)
+  // Side blocks hold the servo against its torque and take the plate screws
+  sketch block_plan on xy(back + 0.5) { outline = rect(6.1, 40, center: [15.575, 12.5], corner: 0.8) + rect(6.1, 40, center: [-15.575, 12.5], corner: 0.8) }
+  blocks = extrude(block_plan, 11, down: true)
+  servo_screws = hole(face.end, at: [[-10.25, 8.3], [10.25, 8.3], [-10.25, 29], [10.25, 29]], d: 2.3)
+  frame right_side = place(origin: [18.625, 0, 9], z: [1, 0, 0], x: [0, 1, 0])
+  frame left_side = place(origin: [-18.625, 0, 9], z: [-1, 0, 0], x: [0, 1, 0])
+  pilots_right = hole(right_side, at: [[0, 0], [26, 0]], d: 2.6, depth: 6.2)
+  pilots_left = hole(left_side, at: [[0, 0], [26, 0]], d: 2.6, depth: 6.2)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame roll = place(origin: [0, 0, 18.025], z: [0, 0, 1], x: [1, 0, 0])
+  frame servo_heads = axis(servo_screws, at: face.end)
+  frame print_bed = place(face.end, at: [0, 0])
+}

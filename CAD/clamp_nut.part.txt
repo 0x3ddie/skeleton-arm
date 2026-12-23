@@ -1,0 +1,10 @@
+partdown 2
+part "Nut M8" {
+  bought
+  designation "ISO 4032 M8 hex nut"
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#8f959c"
+  sketch plan on xy { outline = ngon(6, across: 13) - circle(d: 7.8) }
+  body = extrude(plan, 6.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

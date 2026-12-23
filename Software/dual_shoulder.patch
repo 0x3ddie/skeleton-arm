@@ -1,0 +1,28 @@
+--- a/lerobot/robots/so_follower/so_follower.py
++++ b/lerobot/robots/so_follower/so_follower.py
+@@ -75,6 +75,7 @@
+             motors={
+                 "shoulder_pan": Motor(1, "sts3215", norm_mode_body),
+                 "shoulder_lift": Motor(2, "sts3215", norm_mode_body),
++                "shoulder_lift_2": Motor(7, "sts3215", norm_mode_body),
+                 "elbow_flex": Motor(3, "sts3215", norm_mode_body),
+                 "wrist_flex": Motor(4, "sts3215", norm_mode_body),
+                 "wrist_roll": Motor(5, "sts3215", norm_mode_body),
+@@ -86,7 +87,7 @@
+ 
+     @property
+     def _motors_ft(self) -> dict[str, type]:
+-        return {f"{motor}.pos": float for motor in self.bus.motors}
++        return {f"{motor}.pos": float for motor in self.bus.motors if motor != "shoulder_lift_2"}
+ 
+     @property
+     def _cameras_ft(self) -> dict[str, tuple]:
+@@ -204,6 +205,8 @@
+         """
+ 
+         goal_pos = {key.removesuffix(".pos"): val for key, val in action.items() if key.endswith(".pos")}
++        if "shoulder_lift" in goal_pos:
++            goal_pos["shoulder_lift_2"] = goal_pos["shoulder_lift"]
+ 
+         # Cap goal position when too far away from present position.
+         # /!\ Slower fps expected due to reading from the follower.

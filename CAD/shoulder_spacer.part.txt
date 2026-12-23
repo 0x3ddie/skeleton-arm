@@ -1,0 +1,17 @@
+partdown 2
+// Fills the space between the first shoulder servo and the second one, so that their shafts are in line.
+part "Shoulder spacer" {
+  material "PLA"
+  color "#ee6c2b"
+  made by print(walls: 5, infill: 100)
+  or made by print(walls: 5, infill: 100), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  // why: the coupler and the plate of the second servo set this thickness
+  param t: length = 8.6 in 8..11 "Thickness"
+  sketch plan on xy { outline = rect(16, 30, corner: 3) }
+  body = extrude(plan, t)
+  screws = hole(body.top, at: [[0, -9], [0, 9]], d: 3.4)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame outer = place(origin: [0, 0, t], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, 0])
+}

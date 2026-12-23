@@ -1,0 +1,28 @@
+partdown 2
+// Joins the horn of the second shoulder servo to the upper arm, so that both servos turn the arm.
+part "Shoulder coupler" {
+  material "PLA"
+  color "#ee6c2b"
+  made by print(walls: 5, infill: 100)
+  or made by print(walls: 5, infill: 100), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  // why: deep enough for two layers of screw heads, one on the arm and one on the servo horn
+  param t: length = 10.8 in 10.5..13 "Thickness"
+  let web = 4.2
+  let far = 32
+  // why: no wider at the shaft, so that it does not cover the cable plugs of the first servo
+  sketch plan on xy { outline = slot(from: [0, 0], to: [far, 0], width: 22.8, end_width: 19) }
+  body = extrude(plan, t)
+  top_rim = chamfer(edges(body.top, body.sides), 0.8)
+  sketch room_plan on xy(t - web) { outline = circle(d: 20.2) }
+  room = cut(room_plan, depth: t)
+  horn_screws = hole(body.top, at: ring(center: [0, 0], d: 14, count: 4, start: 45 deg), d: 3.4)
+  horn_center = hole(body.top, at: [0, 0], d: 7)
+  arm_screws = hole(body.top, at: [[far, -4.5], [far, 4.5]], d: 3.4, counterbore_d: 6.4, counterbore_depth: 5.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame horn_seat = place(origin: [0, 0, t], z: [0, 0, 1], x: [1, 0, 0])
+  frame horn_heads = spin(place(origin: [7 * cos(45 deg), 7 * sin(45 deg), t - web], z: [0, 0, -1], x: [1, 0, 0]), count: 4, about: z)
+  frame arm_heads_1 = place(origin: [far, -4.5, t - 5.8], z: [0, 0, 1], x: [1, 0, 0])
+  frame arm_heads_2 = place(origin: [far, 4.5, t - 5.8], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.top, at: [15, 0])
+}

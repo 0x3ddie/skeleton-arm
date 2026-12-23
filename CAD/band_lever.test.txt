@@ -1,0 +1,47 @@
+{
+ "title": "Bands pull for weeks",
+ "format": "2.126",
+ "target": 2,
+ "body": "elbow_lever",
+ "dependsOn": [
+  "elbow_lever",
+  "elbow_spool"
+ ],
+ "partMaterial": "PLA",
+ "partMade": {
+  "formedBy": "",
+  "others": "dz1s2x12166136261:03b7a,067zc,3ndkd,3q58k,3ujvs,4h9r5,4iv5w,55jh5,568hp,5fxfe,5rcri,7fh8j hyhmz tntfp 0.00814 25500 0 114.4 86.2 4.6,bvlgv,by65e,cx4t2,czyni,ed0ia,jcxzl,k78i2,kljvn,kqswl,lb1tb,lxf9r,mpdrh,nke8d qcsyu nmhk7 0.00575 18500 71.2 80.3 69.9 10.4,nsl74,orh47,qusya,rxdhb,svprk,w8497,wrsut,x90z3,yjudy,yvlsk",
+  "touchedWhenRun": [0,0.87],
+  "ranOn": "dz1s2x12166136261z 3714332378 3654430091 [-0.616,-0.788,0] 3255767391 1"
+ },
+ "partBox": [
+  [-40,-13.6,0],
+  [13.6,13.6,8]
+ ],
+ "partUp": [-0.616,-0.788,0],
+ "down": [0,1,0],
+ "seconds": 3600000,
+ "clamps": [
+  {
+   "name": "Horn screws",
+   "faces": [
+    "horn_screws hole [0,0,1] from [3.3,3.3,0] to [6.6,6.6,4] 0t7z-seke-314-6kb4-84i8-@60kx",
+    "horn_screws hole [0,0,1] from [-6.6,3.3,0] to [-3.3,6.6,4] 0t7z-bkrc-314-r3bt-sep3-@yg0q",
+    "horn_screws hole [0,0,1] from [-6.6,-6.6,0] to [-3.3,-3.3,4] 0t7z-lbb2-314-6kb4-84i8-@q28z",
+    "horn_screws hole [0,0,1] from [3.3,-6.6,0] to [6.6,-3.3,4] 0t7z-em1k-314-sep3-r3bt-@47q4"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Bands",
+   "faces": [
+    "spool_hole hole [0,0,-1] from [-31.3,-1.3,1.8] to [-28.7,1.3,5.2] 0t7z-lpm3-314-@j1jb",
+    "post_seat flat [0,0,1] from [-36.3,-6.3,5.2] to [-23.7,6.3,5.2] 0t7z-lpm3-75-@wezx"
+   ],
+   "through": [-30,0,11.6],
+   "newtons": [0,49,0],
+   "supports": false
+  }
+ ]
+}

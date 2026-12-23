@@ -1,0 +1,19 @@
+partdown 2
+// rough: real bands lie side by side and on top of each other, and stretch. Here they are two halves that slide along each other. This half goes round the fixed post.
+part "Balance bands" {
+  bought
+  param bands: count = 5 in 1..8 "Number of bands"
+  param half: length = 37 in 25..70 "Length of this half"
+  param thick: length = 3 in 0.8..4 "Thickness of the stack"
+  designation "Rubber bands, size 32 (3 x 1/8 in), {bands}, each looped twice"
+  material "Natural rubber" (density: 0.00095 g/mm3)
+  color "#5a5d61"
+  sketch plan on xy(0.05) {
+    outer = slot(from: [0, 0], to: [half + 20, 0], width: 8.1 + 2 * thick)
+    inner = slot(from: [0, 0], to: [half + 40, 0], width: 8.1)
+    rest = rect(80, 40, center: [half + 40, 0])
+    outline = outer - inner - rest
+  }
+  loop = extrude(plan, 3.15)
+  frame eye = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

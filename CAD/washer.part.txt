@@ -1,0 +1,10 @@
+partdown 2
+part "Washer M3" {
+  bought
+  designation "ISO 7089 M3 washer, 7 mm outside"
+  material "Steel" (density: 0.00785 g/mm3)
+  color "#8f959c"
+  sketch plan on xy { outline = circle(d: 7) - circle(d: 3.2) }
+  ring = extrude(plan, 0.5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

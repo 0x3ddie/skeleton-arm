@@ -1,0 +1,32 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-22T23:30:00Z"
+ },
+ "title": "Desktop robot arm",
+ "units": "engineering",
+ "couldInjure": true,
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Lift a full can and a glass"
+  },
+  {
+   "title": "Build it",
+   "about": "Buy, print, wire and assemble"
+  },
+  {
+   "title": "Simulate payload",
+   "about": "Hold a full can at full reach"
+  },
+  {
+   "title": "Simulate drop",
+   "about": "What moves when power fails?"
+  },
+  {
+   "title": "Show wiring",
+   "about": "Cable route through each joint"
+  }
+ ]
+}

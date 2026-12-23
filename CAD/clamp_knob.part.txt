@@ -1,0 +1,17 @@
+partdown 2
+// why: the knob is small, so that a hand cannot overload the printed clamp.
+// Turns the clamp bolt by hand. The bolt head is a push fit in it.
+part "Clamp knob" {
+  material "PLA"
+  color "#ee6c2b"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  param size: length = 26 in 24..36 "Diameter"
+  sketch plan on xy { outline = round(circle(d: size) - spin(circle(d: 7, center: [size / 2 + 2, 0]), count: 6), 1.5) }
+  body = extrude(plan, 9)
+  sketch head_plan on body.top { outline = ngon(6, across: 13.1) }
+  head_pocket = cut(head_plan, depth: 5.4)
+  frame seat = place(origin: [0, 0, 9], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.start, at: [0, 0])
+}

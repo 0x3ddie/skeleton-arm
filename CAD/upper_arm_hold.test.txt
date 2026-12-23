@@ -1,0 +1,141 @@
+{
+ "title": "Hold 400 g, 8 hours",
+ "format": "2.126",
+ "target": 2,
+ "maxDeflection_mm": 1.5,
+ "body": "upper_r",
+ "dependsOn": [
+  "upper_r",
+  "fore_r",
+  "hand_r",
+  "palm",
+  "finger_a",
+  "roll_mount",
+  "bars",
+  "elbow_lever",
+  "elbow_bands",
+  "outrigger",
+  "coupler"
+ ],
+ "partMaterial": "PLA",
+ "partMade": {
+  "formedBy": "",
+  "others": "dz1s2x12166136261:03b7a,067zc,3ndkd ij97b udfsr 0.0749 208000 40.6 100.4 23.4 -25.4,3q58k bi996 dryxy 0.0148 21200 42 90 21.3 -18.9,3ujvs,4h9r5,4iv5w,55jh5 va9sw tntfp 0.0289 116000 0 -42 -11.3 -74.4,568hp,5fxfe,5rcri,7fh8j w4zqf izvvl 0.0163 37200 77 63.7 -4 9.9,bvlgv,by65e,cx4t2,czyni,ed0ia 0axdq 7sonu 0.0177 59200 20.7 106.6 124.4 -19.8,jcxzl,k78i2,kljvn c45sb 7sonu 0.00167 10100 54 6.2 -5 19.1,kqswl,lb1tb 1uys1 7sonu 0.0434 261000 42.5 19.7 195.4 -19.8,lxf9r,mpdrh,nke8d,nsl74,orh47,qusya,rxdhb,svprk fnpt9 tntfp 0.0094 137000 0 62.8 154.3 -19.8,w8497 rqmck tntfp 0.00997 13000 0 15.1 0 -48.9,wrsut,x90z3 hh12h tntfp 0.00998 69800 0 86.2 144.8 -19.8,yjudy,yvlsk",
+  "touchedWhenRun": [0,0.52,0,0.52,0,1,0,0,0,0],
+  "ranOn": "dz1s2x12166136261z 2506895744 3805816301 [0.966,0.259,0] 3391837305 24"
+ },
+ "partBox": [
+  [-14.8,-19,-9],
+  [113,19,6.2]
+ ],
+ "partUp": [0.966,0.259,0],
+ "down": [0,1,0],
+ "seconds": 28800,
+ "allowances": [
+  {
+   "name": "at 45 °C, beside a warm servo",
+   "strength": 0.65,
+   "stiffness": 0.8
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Shoulder horn",
+   "faces": [
+    "horn_screws hole [0,0,-1] from [5.3,-1.7,0] to [8.7,1.7,6.2] 0t7z-b7ig-314-erhp-88m0-@47q4",
+    "horn_screws hole [0,0,-1] from [-1.7,5.3,0] to [1.7,8.7,6.2] 0t7z-ja68-314-cwbx-m08o-@q28z",
+    "horn_screws hole [0,0,-1] from [-8.7,-1.7,0] to [-5.3,1.7,6.2] 0t7z-nbtd-314-erhp-88m0-@yg0q",
+    "horn_screws hole [0,0,-1] from [-1.7,-8.7,0] to [1.7,-5.3,6.2] 0t7z-r8c9-314-cwbx-m08o-@60kx"
+   ]
+  },
+  {
+   "name": "Bar 1 inside",
+   "faces": [
+    "plate flat [0,0,-1] from [-14.8,-17,0] to [88.5,17,0] 0t7z-lpm3-80-@cva5"
+   ],
+   "rests": true,
+   "between": {
+    "x": [29,35]
+   }
+  },
+  {
+   "name": "Bar 1 screws",
+   "faces": [
+    "plate flat [0,0,1] from [-14.8,-17,6.2] to [113,17,6.2] 0t7z-lpm3-83-@69vo"
+   ],
+   "rests": true,
+   "between": {
+    "x": [29,35]
+   }
+  },
+  {
+   "name": "Bar 2 inside",
+   "faces": [
+    "plate flat [0,0,-1] from [-14.8,-17,0] to [88.5,17,0] 0t7z-lpm3-80-@cva5"
+   ],
+   "rests": true,
+   "between": {
+    "x": [77,83]
+   }
+  },
+  {
+   "name": "Bar 2 screws",
+   "faces": [
+    "plate flat [0,0,1] from [-14.8,-17,6.2] to [113,17,6.2] 0t7z-lpm3-83-@69vo"
+   ],
+   "rests": true,
+   "between": {
+    "x": [77,83]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Servo, front",
+   "faces": [
+    "servo_walls flat [0,-1,0] from [94.8,12.53,-9] to [113,12.53,-3.5] 0t7z-ahhc-100-imi5-@zvfz"
+   ],
+   "spot": [109.5,12.53,-6],
+   "newtons": [0,51.4,0],
+   "supports": false
+  },
+  {
+   "name": "Servo, rear",
+   "faces": [
+    "servo_walls flat [0,1,0] from [94.8,-12.53,-9] to [113,-12.53,-3.5] 0t7z-s0yb-100-h65q-@j66x"
+   ],
+   "spot": [95,-12.53,-6],
+   "newtons": [0,-42.5,0],
+   "supports": false
+  },
+  {
+   "name": "From left plate",
+   "faces": [
+    "bar_screws hole [0,0,-1] from [78.3,2.8,0] to [81.7,6.2,6.2] 0t7z-seke-314-z6xs-mepw-@zwkn",
+    "bar_screws hole [0,0,-1] from [78.3,-6.2,0] to [81.7,-2.8,6.2] 0t7z-em1k-314-rfmd-bbnn-@yb68",
+    "bar_screws hole [0,0,-1] from [30.3,2.8,0] to [33.7,6.2,6.2] 0t7z-bkrc-314-bbnn-rfmd-@cnxh",
+    "bar_screws hole [0,0,-1] from [30.3,-6.2,0] to [33.7,-2.8,6.2] 0t7z-lbb2-314-mepw-z6xs-@ksfi"
+   ],
+   "through": [178.5,0,3.1],
+   "newtons": [-4.3,2.8,0],
+   "supports": false
+  },
+  {
+   "name": "Band post",
+   "faces": [
+    "bar_screws hole [0,0,-1] from [30.3,2.8,0] to [33.7,6.2,6.2] 0t7z-bkrc-314-bbnn-rfmd-@cnxh"
+   ],
+   "through": [32,4.5,17.2],
+   "newtons": [25.6,-8.6,0],
+   "supports": false
+  },
+  {
+   "name": "Servo, back",
+   "faces": [
+    "servo_walls flat [1,0,0] from [94.8,-12.53,-9] to [94.8,12.53,-1.9] 0t7z-m3x4-93-gdwe-@xfgb"
+   ],
+   "newtons": [-12.8,0,0],
+   "supports": false
+  }
+ ]
+}

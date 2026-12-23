@@ -1,0 +1,60 @@
+partdown 2
+// The open floor of the arm. It carries the stand, the supply and the servo board.
+part "Base frame" {
+  material "PLA"
+  color "#f1ede4"
+  made by print(walls: 3, infill: 20)
+  or made by print(walls: 3, infill: 20), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  param h: length = 10 in 8..14 "Frame height"
+  param bar: length = 6 in 5..10 "Bar width"
+  let half = 67
+  let front = -46
+  let rear = 98.3
+  let mid_y = (front + rear) / 2
+
+  // Outer rim, two long rails under the legs, and cross bars
+  sketch plan on xy {
+    outer = rect(2 * half, rear - front, center: [0, mid_y], corner: [20, 20, 6, 6])
+    inner = rect(2 * half - 2 * bar, rear - front - bar - 8, center: [0, mid_y - 1], corner: [14, 14, 3, 3])
+    rails = rect(9, rear - front - 6, center: [-27, mid_y]) + rect(9, rear - front - 6, center: [27, mid_y])
+    board_bars = rect(38, 8, center: [46, -18.5]) + rect(38, 8, center: [46, 18.5])
+    ties = stroke([[-64, 10], [-27, -28]], width: bar) + stroke([[-64, 10], [-27, 38]], width: bar)
+    middle = rect(60, bar, center: [0, 42])
+    outline = round(outer - inner + rails + board_bars + ties + middle, 1.5)
+  }
+  frame_bars = extrude(plan, h)
+  top_edge = chamfer(edges(frame_bars.top, frame_bars.sides), 0.6)
+
+  // Stops that keep the supply in place. The two short ends stay open for its cables.
+  sketch stop_plan on xy(h - 0.5) {
+    outline = rect(9, 3, center: [-27, 37.9]) + rect(9, 3, center: [27, 37.9]) + repeat(rect(3.6, 9, corner: 1), at: [[-64.8, 46], [-64.8, 84], [64.8, 46], [64.8, 84]])
+  }
+  stops = extrude(stop_plan, 9.5)
+
+  // Four posts for the servo board
+  let board_points = grid(center: [45, 0], count: [2, 2], step: [28, 37])
+  sketch post_plan on xy(h - 0.5) { outline = repeat(circle(d: 6.5), at: board_points) }
+  posts = extrude(post_plan, 5.5)
+  board_screws = hole(posts.end, at: board_points, d: 1.7, depth: 9)
+
+  // Screws from below hold the legs of the stand
+  let leg_points = [[-27, -28], [27, -28], [-27, 28], [27, 28]]
+  leg_screws = hole(frame_bars.bottom, at: mirrored([[27, 28]], across: both), d: 3.4, counterbore_d: 6.5, counterbore_depth: h - 4.2)
+  // Two arches over the top arms of the desk clamps
+  sketch arch_plan on xy(h - 0.5) { outline = rect(34, 8, center: [47.5, rear - 4], corner: 1) + rect(34, 8, center: [-47.5, rear - 4], corner: 1) }
+  arches = extrude(arch_plan, 8.5)
+  // why: the cut goes 4 mm past the arches, because the rounded corners of the frame touched the clamps
+  sketch way_plan on xz(-rear + 12.5) { outline = rect(24.6, 2 * h, center: [48, 0]) + rect(24.6, 2 * h, center: [-48, 0]) }
+  clamp_ways = cut(way_plan, depth: 13)
+  clamp_screws = hole(arches.end, at: [[42, rear - 4], [54, rear - 4], [-42, rear - 4], [-54, rear - 4]], d: 3.4, counterbore_d: 6.5, counterbore_depth: 3.8)
+
+  frame stand_seat = place(origin: [0, 0, h], z: [0, 0, 1], x: [1, 0, 0])
+  frame supply_seat = place(origin: [0, 65, h], z: [0, 0, 1], x: [0, 1, 0])
+  frame board_seat = place(origin: [45, 0, h + 5], z: [0, 0, 1], x: [0, -1, 0])
+  frame clamp_right = place(origin: [48, rear, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame clamp_left = place(origin: [-48, rear, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(frame_bars.bottom, at: [0, 0])
+  frame clamp_heads = axis(clamp_screws, at: arches.end)
+  frame leg_heads = axis(leg_screws, at: frame_bars.bottom)
+}

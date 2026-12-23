@@ -1,0 +1,43 @@
+{
+ "title": "Clamp left tight",
+ "format": "2.126",
+ "target": 2,
+ "body": "clamp_r",
+ "dependsOn": [
+  "clamp_r"
+ ],
+ "partMaterial": "PLA",
+ "partMade": {
+  "formedBy": "",
+  "others": "dz1s2x12166136261:03b7a,067zc,3ndkd,3q58k,3ujvs,4h9r5,4iv5w,55jh5,568hp,5fxfe,5rcri,7fh8j,bvlgv tlguj tntfp 0 0 0 -96 -4.8 -25.1,by65e,cx4t2,czyni,ed0ia,jcxzl,k78i2,kljvn,kqswl,lb1tb,lxf9r,mpdrh,nke8d,nsl74,orh47,qusya,rxdhb,svprk,w8497,wrsut,x90z3,yjudy,yvlsk",
+  "ranOn": "dz1s2x12166136261z 1717134620 1049247996 [0,0,1] 3414955280 1"
+ },
+ "partBox": [
+  [-12,-28,-60],
+  [12,18.4,9.8]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 3600000,
+ "clamps": [
+  {
+   "name": "Desk top",
+   "faces": [
+    "body flat [0,0,-1] from [-12,-27,0] to [12,-7.6,0] 0t7z-bt4j-100-hhw9-@l356"
+   ],
+   "between": {
+    "y": [-27,-12]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Bolt",
+   "faces": [
+    "nut_pocket flat [0,0,1] from [-7.68,-22.65,-53.8] to [7.68,-9.35,-53.8] 0t7z-lpm3-47-@is1z"
+   ],
+   "newtons": [0,0,-120],
+   "supports": false
+  }
+ ]
+}

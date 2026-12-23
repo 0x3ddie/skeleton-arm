@@ -1,0 +1,33 @@
+partdown 2
+// Gripper finger. Its two pins turn in the links, so its inner face stays parallel to the other finger.
+part "Finger" {
+  material "PLA"
+  color "#f1ede4"
+  made by print(walls: 4, infill: 25)
+  or made by print(walls: 4, infill: 25), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  // 1 is the left finger, -1 the right one
+  param hand: count = 1 in -1..1
+  // why: long enough that a glass of 80 mm does not touch the gripper base
+  param length: length = 52 in 40..60 "Length in front of the pins"
+  param width: length = 18 in 12..20 "Width at the pins"
+  // why: a tall jaw keeps a can or a glass upright. It is centered on the roll axis.
+  param jaw_low: length = 6 in 0..8 "Jaw below the pins"
+  sketch plan on xy {
+    bosses = circle(r: 6.2) + circle(r: 6.2, center: [-9, 19 * hand])
+    body = polygon([[-5, -5 * hand], [length, -5 * hand], [length, 1 * hand], [-3, 24 * hand], [-13.5, 20 * hand]])
+    window = polygon([[7, -1 * hand], [length - 12, -1 * hand], [-0.5, 16.5 * hand]], corner: 1.2)
+    outline = round(bosses + body, 1) - window
+  }
+  body = extrude(plan, width)
+  sketch jaw_plan on xy(0.5) { outline = rect(length - 14, 4, center: [(length + 14) / 2, -3 * hand], corner: 0.8) }
+  jaw = extrude(jaw_plan, jaw_low + 0.5, down: true)
+  // why: thinner pins broke between their layers in the stress test
+  sketch pin_plan on xy(0.5) { outline = circle(d: 7.5) + circle(d: 7.5, center: [-9, 19 * hand]) }
+  pins = extrude(pin_plan, 5, down: true)
+  screws = hole(pins.end, at: [[0, 0], [-9, -19 * hand]], d: 2.6, depth: 11)
+  frame pin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pad_seat = place(origin: [length - 16, -5 * hand, (width - jaw_low) / 2], z: [0, -hand, 0], x: [1, 0, 0])
+  frame heads = axis(screws, at: pins.end)
+  frame print_bed = place(body.top, at: [0, 0])
+}

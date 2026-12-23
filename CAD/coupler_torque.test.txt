@@ -1,0 +1,54 @@
+{
+ "title": "Coupler at full torque",
+ "format": "2.126",
+ "target": 2,
+ "maxDeflection_mm": 1,
+ "body": "coupler",
+ "dependsOn": [
+  "coupler",
+  "upper_l",
+  "shoulder_servo_2"
+ ],
+ "partMaterial": "PLA",
+ "partMade": {
+  "formedBy": "",
+  "others": "dz1s2x12166136261:03b7a,067zc,3ndkd rvsxq moqp4 0.109 282000 45 87.6 -17.6 -24.1,3q58k,3ujvs,4h9r5 qua1s ki97v 0.483 463000 105.7 41.9 -51.1 -16.6,4iv5w,55jh5,568hp,5fxfe,5rcri,7fh8j,bvlgv,by65e,cx4t2,czyni,ed0ia,jcxzl,k78i2,kljvn,kqswl,lb1tb,lxf9r,mpdrh,nke8d,nsl74,orh47,qusya,rxdhb,svprk,wrsut,x90z3,yjudy,yvlsk",
+  "ranOn": "dz1s2x12166136261z 2553687809 1711377018 [0.966,-0.259,0] 293618187 1"
+ },
+ "partBox": [
+  [-11.4,-11.39,0],
+  [41.5,11.39,10.8]
+ ],
+ "partUp": [0.966,-0.259,0],
+ "down": [-1,0,0],
+ "seconds": 60,
+ "allowances": [
+  {
+   "name": "at 45 °C, beside a warm servo",
+   "strength": 0.65,
+   "stiffness": 0.8
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Horn screws",
+   "faces": [
+    "horn_screws hole [0,0,-1] from [3.25,3.25,6.6] to [6.65,6.65,10.8] 0t7z-seke-314-84i8-6kb4-@47q4",
+    "horn_screws hole [0,0,-1] from [3.25,-6.65,6.6] to [6.65,-3.25,10.8] 0t7z-em1k-314-r3bt-sep3-@60kx",
+    "horn_screws hole [0,0,-1] from [-6.65,3.25,6.6] to [-3.25,6.65,10.8] 0t7z-bkrc-314-r3bt-sep3-@q28z",
+    "horn_screws hole [0,0,-1] from [-6.65,-6.65,6.6] to [-3.25,-3.25,10.8] 0t7z-lbb2-314-6kb4-84i8-@yg0q"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Arm screws",
+   "faces": [
+    "arm_screws hole [0,0,1] from [30.3,2.8,0] to [33.7,6.2,5] 0t7z-bkrc-314-mepw-bbnn-@w3gc",
+    "arm_screws hole [0,0,1] from [30.3,-6.2,0] to [33.7,-2.8,5] 0t7z-lbb2-314-bbnn-mepw-@6q0z"
+   ],
+   "newtons": [0,92,0],
+   "supports": false
+  }
+ ]
+}

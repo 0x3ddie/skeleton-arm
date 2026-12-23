@@ -1,0 +1,31 @@
+partdown 2
+// Clamps the base to the edge of a desk. Two are needed. The arm can tip without them.
+part "Desk clamp" {
+  material "PLA"
+  color "#f1ede4"
+  made by print(walls: 5, infill: 70)
+  or made by print(walls: 5, infill: 70), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  param desk: length = 40 in 30..60 "Largest desk thickness"
+  param width: length = 24 in 20..24 "Width"
+  // why: PLA slowly loses strength under a constant load, so the C is thick and its inner corner is large
+  param t: length = 18 in 13..20 "Thickness of the C"
+  let low = -desk - 7
+  let bolt_y = -16
+  // why: the top arm lies on the desk above the bolt, so that the clamp force does not twist the base frame
+  // z = 0 is the desk top, y = 0 the rear of the base frame
+  sketch side_view on yz {
+    outline = polygon([[-28, 0], [0.4, 0], [0.4, low], [-28, low], [-28, low - 13], [0.4 + t, low - 13], [0.4 + t, 9.8], [-28, 9.8]], corner: [1, 8, 6, 2, 4, 11, 4, 2])
+  }
+  body = extrude(side_view, width, both: true)
+  screws = hole(body.top, at: [[-6, -4], [6, -4]], d: 2.6, depth: 7)
+  // The nut lies in the lower arm, and the bolt pushes up against the desk
+  frame arm_top = place(origin: [0, bolt_y, low], z: [0, 0, 1], x: [1, 0, 0])
+  sketch nut_plan on arm_top { outline = ngon(6, across: 13.3) }
+  nut_pocket = cut(nut_plan, depth: 6.8)
+  sketch bolt_plan on arm_top { outline = circle(d: 8.6) }
+  bolt_hole = cut(bolt_plan, depth: 14)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt_seat = place(origin: [0, bolt_y, low - 6.8], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.start, at: [0, 0])
+}

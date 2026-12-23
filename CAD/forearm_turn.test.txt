@@ -1,0 +1,71 @@
+{
+ "title": "Elbow: quick base turn",
+ "format": "2.126",
+ "target": 2,
+ "maxDeflection_mm": 1.5,
+ "body": "fore_l",
+ "dependsOn": [
+  "fore_l",
+  "hand_r",
+  "palm",
+  "finger_a",
+  "roll_mount",
+  "bars"
+ ],
+ "partMaterial": "PLA",
+ "partMade": {
+  "formedBy": "",
+  "others": "dz1s2x12166136261:03b7a,067zc,3ndkd i11tt n9m6f 0.0887 261000 40.9 19.1 -52.8 -24.5,3q58k y3cz0 d1n5z 0.0148 21200 42 26.6 -36.6 -18.9,3ujvs,4h9r5,4iv5w,55jh5,568hp,5fxfe,5rcri,7fh8j,bvlgv,by65e,cx4t2,czyni,ed0ia kyrwh d88ji 0.0177 58000 20.7 126.5 -5.8 -18,jcxzl,k78i2,kljvn,kqswl,lb1tb 17369 7sonu 0.0434 255000 42.5 208.9 -82 -18,lxf9r,mpdrh,nke8d,nsl74,orh47,qusya,rxdhb,svprk qkxxa tntfp 0.0094 135000 0 162.2 -45.1 -18,w8497,wrsut,x90z3 zoflf tntfp 0.00998 68000 0 149.5 -23.2 -18,yjudy,yvlsk",
+  "ranOn": "dz1s2x12166136261z 2480647106 3526720755 [0.122,0.993,0] 2192044185 17"
+ },
+ "partBox": [
+  [-10.99,-19,-7.2],
+  [83,19,6.2]
+ ],
+ "partUp": [0.122,0.993,0],
+ "down": [0,1,0],
+ "seconds": 0,
+ "allowances": [
+  {
+   "name": "at 45 °C, beside a warm servo",
+   "strength": 0.65,
+   "stiffness": 0.8
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Elbow horn",
+   "faces": [
+    "horn_screws hole [0,0,-1] from [5.3,-1.7,0] to [8.7,1.7,6.2] 0t7z-b7ig-314-erhp-88m0-@47q4",
+    "horn_screws hole [0,0,-1] from [-1.7,5.3,0] to [1.7,8.7,6.2] 0t7z-ja68-314-cwbx-m08o-@q28z",
+    "horn_screws hole [0,0,-1] from [-8.7,-1.7,0] to [-5.3,1.7,6.2] 0t7z-nbtd-314-erhp-88m0-@yg0q",
+    "horn_screws hole [0,0,-1] from [-1.7,-8.7,0] to [1.7,-5.3,6.2] 0t7z-r8c9-314-cwbx-m08o-@60kx"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Side pull",
+   "faces": [
+    "bar_screws hole [0,0,-1] from [30.3,2.8,0] to [33.7,6.2,6.2] 0t7z-bkrc-314-bbnn-q847-@cnxh",
+    "bar_screws hole [0,0,-1] from [30.3,-6.2,0] to [33.7,-2.8,6.2] 0t7z-lbb2-314-mepw-bw72-@ksfi",
+    "bar_screws hole [0,0,-1] from [52.3,2.8,0] to [55.7,6.2,6.2] 0t7z-seke-314-bw72-mepw-@zwkn",
+    "bar_screws hole [0,0,-1] from [52.3,-6.2,0] to [55.7,-2.8,6.2] 0t7z-em1k-314-q847-bbnn-@yb68"
+   ],
+   "newtons": [41,0,4.3],
+   "supports": false
+  },
+  {
+   "name": "Twist",
+   "faces": [
+    "bar_screws hole [0,0,-1] from [30.3,2.8,0] to [33.7,6.2,6.2] 0t7z-bkrc-314-bbnn-q847-@cnxh",
+    "bar_screws hole [0,0,-1] from [30.3,-6.2,0] to [33.7,-2.8,6.2] 0t7z-lbb2-314-mepw-bw72-@ksfi",
+    "bar_screws hole [0,0,-1] from [52.3,2.8,0] to [55.7,6.2,6.2] 0t7z-seke-314-bw72-mepw-@zwkn",
+    "bar_screws hole [0,0,-1] from [52.3,-6.2,0] to [55.7,-2.8,6.2] 0t7z-em1k-314-q847-bbnn-@yb68"
+   ],
+   "through": [0,0,3],
+   "newtons": [0,31,0],
+   "supports": false
+  }
+ ]
+}

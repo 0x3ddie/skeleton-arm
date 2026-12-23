@@ -1,0 +1,29 @@
+partdown 2
+// Driven link of the gripper with its gear. It sits on the horn of the gripper servo.
+part "Drive crank" {
+  material "PLA"
+  color "#f1ede4"
+  made by print(walls: 4, infill: 60)
+  or made by print(walls: 4, infill: 60), material "PETG"
+  or made by print(process: "SLS"), material "PA12"
+  param reach: length = 42 in 28..46 "Link length"
+  let t = 4.2
+  sketch plan on xy {
+    teeth = gear(16, module: 1.5, backlash: 0.25, pressure_angle: 25 deg)
+    arm = slot(from: [0, 0], to: [reach, 0], width: 12.4, end_width: 12.4)
+    outline = teeth + arm
+  }
+  body = extrude(plan, t)
+  // Boss that reaches down to the servo horn
+  sketch boss_plan on xy(0.5) { outline = circle(r: 9.9) }
+  boss = extrude(boss_plan, 2.725, down: true)
+  horn_center = hole(body.top, at: [0, 0], d: 7)
+  horn_screws = hole(body.top, at: ring(center: [0, 0], d: 14, count: 4), d: 3.4, counterbore_d: 6.3, counterbore_depth: 2.2)
+  // why: two printed parts need 0.2 mm on each side to turn. The edge on the bed has a chamfer, because the first layer spreads.
+  tip_hole = hole(body.top, at: [reach, 0], d: 7.9)
+  tip_edge = chamfer(edges(body.top, tip_hole), 0.4)
+  frame horn_heads = axis(horn_screws, at: body.top)
+  frame pivot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tip = place(origin: [reach, 0, t], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(body.top, at: [0, 0])
+}

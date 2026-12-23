@@ -1,0 +1,1316 @@
+{
+ "title": "Build it",
+ "about": "Buy, print, wire and assemble the arm",
+ "show": "build",
+ "format": "2.123",
+ "before": [
+  {
+   "title": "Order the electronics",
+   "note": "Prices are from 22 December 2026, without shipping and tax.\nWaveshare, one order, about $163:\n7 servos, ST3215 12 V, item 22414, $21.99 each = $153.93. The two horns, screws and one cable are in the package photo.\n1 Bus Servo Adapter (A), $4.99.\n1 pack of six 300 mm servo cables, 5264 3-pin, item 34171, up to $3.99.\nCheaper servos: DFRobot SER0070, $19.90 each = $139.30. This is the same type.\nOther sellers:\n1 supply, MEAN WELL GST60A12-P1J: Bravo Electro, $19.40.\n1 AC cord, C13: Zoro, $7.85. A cord from a PC or monitor also fits.\nDo not buy the 7.4 V servo. 12 V destroys it, and it is too weak for a long hold."
+  },
+  {
+   "title": "Order the hardware",
+   "note": "M3 socket head screws, 2.5 mm hex: 24 of 6 mm, 8 of 8 mm, 37 of 10 mm, 8 of 12 mm, 4 of 16 mm, 4 of 30 mm. Buy some spares.\nMost kits have only 20 or 25 of each length, so also buy a bag of 50 of M3 x 10.\nM2 x 6 pan head screws for plastic: 30.\nM3 washers: 3.\nM8 x 50 hex bolts, full thread: 2. M8 nuts: 2.\nSize 32 rubber bands: 1 bag. The arm uses eight. Keep spares, because bands become weak with time.\nRubber strip, 25 mm wide and 2 mm thick, with adhesive: 60 mm.\nThese parts cost about $15 as kits. This is an estimate.\n1 bearing, 6808-2RS: The Big Bearing Store, $5.70.\nA hardware store can have the bolts, the nuts and the cable ties.\nTotal with Waveshare servos: about $211, or $203 if you have an AC cord.\nTotal with DFRobot servos: about $196, or $188 if you have an AC cord."
+  },
+  {
+   "title": "Measure one servo before you print",
+   "note": "The case must be 45.2 x 24.7 mm, and 37.3 mm over both horns.\nEach servo needs a toothed horn. The shoulder, elbow and wrist servos also need a rear horn.\nThe package photo from Waveshare shows two horns, screws and one 150 mm cable for each servo. The DFRobot list does not show horns, so ask the seller before you order there.\nThe case has four holes for 2 mm self-tapping screws on each side. The rear holes are 29 mm from the shaft on the horn side, and 32.75 mm on the cable side.\nIf a size is different, change the design first."
+  },
+  {
+   "title": "Print three parts as a test",
+   "note": "Print one cross bar, one right shoulder plate and the left shoulder plate first.\nPut a servo between the two plates, with its toothed horn to the right. The case must go into both pockets, and the two screws on each side must align with the holes.\nPLA+ is the material for all printed parts. PETG is also correct, and it keeps its strength better near a warm servo.\nPrint the arm plates, the shoulder plates, the coupler and the spacer with 100% infill. The strength tests use this setting.\nThe 44 parts fit on three beds of 220 x 220 mm. No part needs supports.\nSelect Elegoo Neptune 3 Pro in the slicer.\nPLA+ can split. Turn each screw slowly, and stop when its head touches the part."
+  }
+ ],
+ "buy": [
+  {
+   "name": "PLA+ filament, 1.75 mm, 1 kg",
+   "note": "The arm uses about 0.5 kg. One color is sufficient. PETG is also correct. The model shows white and orange.",
+   "count": 1
+  },
+  {
+   "name": "5264 3-pin servo cable, 300 mm",
+   "note": "Waveshare 34171 is a pack of six, so two are spare. The servos bring the 150 mm cables.",
+   "count": 4
+  },
+  {
+   "name": "AC cord, NEMA 5-15P to C13, 6 ft",
+   "note": "UL Listed, three prongs.",
+   "count": 1
+  },
+  {
+   "name": "USB-C data cable",
+   "note": "A charge-only cable does not work.",
+   "count": 1
+  },
+  {
+   "name": "Cable tie, 250 mm",
+   "note": "Two hold the supply on the frame. The others hold the cables.",
+   "count": 10
+  }
+ ],
+ "tools": [
+  "Elegoo Neptune 3 printer",
+  "2.5 mm hex key, 100 mm long or more",
+  "Small Phillips screwdriver, PH0",
+  "Hobby knife",
+  "Scissors",
+  "Eye protection",
+  "Computer with USB"
+ ],
+ "flexible": [
+  "bands",
+  "bands_far",
+  "elbow_bands",
+  "elbow_bands_far"
+ ],
+ "steps": [
+  {
+   "title": "Clean the printed parts",
+   "note": "No part has supports. Remove loose plastic with a knife.\nPut the bearing and one servo into their places by hand. If a place is too tight, scrape it. Do not use force.\nPut each gripper link on its pin. It must turn freely. If it does not, scrape the hole.\nThe M3 and M2 screws cut their own thread in the plastic. Stop when the head touches the part.",
+   "show": [
+    "stand",
+    "turret",
+    "shoulder_r",
+    "shoulder_l"
+   ]
+  },
+  {
+   "title": "Install the software",
+   "note": "On your computer, install Python 3.12 and LeRobot 0.7.1:\npip install 'lerobot[feetech]==0.7.1'\nSet both jumpers on the servo board to B (USB).\nConnect the USB cable and the 12 V plug to the board. Then run:\nlerobot-find-port",
+   "show": [
+    "board"
+   ]
+  },
+  {
+   "title": "Add the second shoulder servo to the software",
+   "note": "LeRobot knows only one servo at the shoulder. Make three changes in the file lerobot/robots/so_follower/so_follower.py.\n1. Below the line that starts with \"shoulder_lift\": Motor, add:\n\"shoulder_lift_2\": Motor(7, \"sts3215\", norm_mode_body),\n2. At the end of the line in _motors_ft, before the last brace, add:\nif motor != \"shoulder_lift_2\"\n3. In send_action, below the first line that starts with goal_pos =, add:\ngoal_pos[\"shoulder_lift_2\"] = goal_pos[\"shoulder_lift\"]\nThe two servos then always get the same position.",
+   "show": [
+    "shoulder_servo",
+    "shoulder_servo_2"
+   ]
+  },
+  {
+   "title": "Give each servo its number",
+   "note": "Connect only one servo to the board at a time.\nlerobot-setup-motors --robot.type=so101_follower --robot.port=PORT\nDo the steps on the screen. The numbers are 6 gripper, 5 roll, 4 wrist, 3 elbow, 7 second shoulder, 2 shoulder, 1 base.\nWrite the number on each servo. Then disconnect the power.",
+   "show": [
+    "yaw_servo",
+    "shoulder_servo",
+    "shoulder_servo_2",
+    "elbow_servo",
+    "wrist_servo",
+    "roll_servo",
+    "gripper_servo"
+   ]
+  },
+  {
+   "title": "Put the horns on the servos",
+   "note": "Push the toothed horn onto the output shaft of each servo. Fasten it with the center screw from the servo bag.\nPut the rear horn on servos 2, 3 and 4. Servo 7 does not need it.\nMake sure that each horn turns freely by hand.",
+   "show": [
+    "yaw_servo",
+    "shoulder_servo",
+    "shoulder_servo_2",
+    "elbow_servo",
+    "wrist_servo",
+    "roll_servo",
+    "gripper_servo"
+   ]
+  },
+  {
+   "title": "Fasten the servo board",
+   "note": "Put the USB socket and the 12 V socket to the right side of the arm.\nUse four M2 x 6 screws. Turn them lightly.",
+   "moves": [
+    {
+     "add": "board",
+     "on": "base_frame",
+     "from": "+z"
+    },
+    {
+     "add": "board_screws",
+     "on": "board",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Hang the base servo in the stand",
+   "note": "Use servo 1, with its toothed horn up.\nPush it into the stand from below.\nUse two M2 x 6 screws from above.",
+   "moves": [
+    {
+     "add": "yaw_servo",
+     "on": "stand",
+     "from": "-z"
+    },
+    {
+     "add": "case_screws_1",
+     "on": "stand",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Press in the large bearing",
+   "note": "Press only on the outer ring, until it is level.\nPut three M3 washers on the edge of the bearing. Fasten them with three M3 x 10 screws.",
+   "moves": [
+    {
+     "add": "yaw_bearing",
+     "on": "stand",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": "ring_washers",
+     "on": "yaw_bearing",
+     "from": "+z"
+    },
+    {
+     "add": "ring_screws",
+     "on": "stand",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fasten the turret",
+   "note": "Push the turret into the bearing. Turn it until its four holes align with the horn.\nUse four M3 x 6 screws and the long hex key.",
+   "moves": [
+    {
+     "add": "turret",
+     "on": "yaw_bearing",
+     "from": "+z"
+    },
+    {
+     "add": "turret_screws",
+     "on": "turret",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fasten the stand to the frame",
+   "note": "First connect a 150 mm cable and a 300 mm cable to servo 1.\nPut the stand on the frame, with the servo to the rear. Hold both and turn them over.\nUse four M3 x 10 screws.",
+   "moves": [
+    {
+     "add": "stand",
+     "on": "base_frame",
+     "from": "+z"
+    },
+    {
+     "on": "base_frame",
+     "up": "-z"
+    },
+    {
+     "add": "leg_screws",
+     "on": "base_frame",
+     "from": "-z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Connect servo 1 to the board",
+   "note": "Turn the frame upright.\nPut the 150 mm cable from servo 1 into one of the two servo sockets on the board.\nPull the 300 mm cable out behind the stand.",
+   "moves": [
+    {
+     "on": "base_frame",
+     "up": "+z"
+    }
+   ],
+   "wires": [
+    {
+     "color": [
+      "black",
+      "red",
+      "white"
+     ],
+     "d": 1.1,
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "board",
+      -8,
+      -13,
+      8.5
+     ],
+     "to": [
+      "yaw_servo",
+      13.95,
+      -5,
+      -16.9
+     ],
+     "via": [
+      [
+       32,
+       8,
+       32
+      ],
+      [
+       23,
+       12,
+       30
+      ],
+      [
+       18,
+       14,
+       12
+      ],
+      [
+       5,
+       14,
+       5
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fasten the power supply",
+   "note": "Do not connect the supply to the wall. Do not open its case.\nPut the AC socket to the left and the 12 V lead to the right.\nUse two cable ties around the supply and the frame.",
+   "moves": [
+    {
+     "add": "supply",
+     "on": "base_frame",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Fasten the shoulder plates",
+   "note": "The two plates are different. The plate with a slot that is open at the end goes on the left side.\nUse two M3 x 10 screws in the right plate.\nThe left plate gets its long screws later. The servo holds it in the next step.",
+   "moves": [
+    {
+     "add": "shoulder_r",
+     "on": "turret",
+     "from": "+x"
+    },
+    {
+     "add": "foot_r_screws",
+     "on": "shoulder_r",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "shoulder_l",
+     "on": "turret",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Slide in the shoulder servo",
+   "note": "Use servo 2, with its toothed horn to the right.\nPull the 300 mm cable from servo 1 up through the window of the turret. Keep a loop behind the turret, because the turret turns.\nConnect it to servo 2. Connect a 150 mm cable for servo 7 and pull it out to the left.\nSlide the servo in from the top. Use two M2 x 6 screws on each side.",
+   "moves": [
+    {
+     "add": "shoulder_servo",
+     "on": "shoulder_r",
+     "from": "+z"
+    },
+    {
+     "add": "case_screws_2",
+     "on": "shoulder_r",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "case_screws_3",
+     "on": "shoulder_l",
+     "from": "-x",
+     "by": "screw"
+    }
+   ],
+   "wires": [
+    {
+     "color": [
+      "black",
+      "red",
+      "white"
+     ],
+     "d": 1.1,
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "yaw_servo",
+      13.95,
+      5,
+      -16.9
+     ],
+     "to": [
+      "shoulder_servo",
+      13.95,
+      -5,
+      -16.9
+     ],
+     "via": [
+      [
+       -5,
+       14,
+       5
+      ],
+      [
+       -19,
+       15,
+       12
+      ],
+      [
+       -23,
+       14,
+       32
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fasten the lower band post",
+   "note": "Use a {spool_low.length as length:1} post and the M3 x 30 screw.",
+   "moves": [
+    {
+     "add": "spool_low",
+     "on": "shoulder_r",
+     "from": "+x"
+    },
+    {
+     "add": "spool_low_screw",
+     "on": "spool_low",
+     "from": "+x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Build the upper arm frame",
+   "note": "Use the two long arm plates and two cross bars.\nThe plate with a slot that is open at the end goes on the left side.\nUse three M3 x 10 screws on the right. Keep the front hole of the first bar empty.\nUse two M3 x 10 screws on the left, in the second bar only. Keep the two holes of the first bar empty.",
+   "moves": [
+    {
+     "add": "bars[0]",
+     "on": "upper_r",
+     "from": "-x"
+    },
+    {
+     "add": "bars[1]",
+     "on": "upper_r",
+     "from": "-x"
+    },
+    {
+     "add": "bar_screws_1",
+     "on": "upper_r",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "upper_l",
+     "on": "bars[0]",
+     "from": "-x"
+    },
+    {
+     "add": "bar_screws_2",
+     "on": "upper_l",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fasten the elbow band post",
+   "note": "Use a {elbow_post.length as length:1} post and the M3 x 30 screw. Put it in the empty hole.",
+   "moves": [
+    {
+     "add": "elbow_post",
+     "on": "upper_r",
+     "from": "+x"
+    },
+    {
+     "add": "elbow_post_screw",
+     "on": "elbow_post",
+     "from": "+x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Slide in the elbow servo",
+   "note": "Use servo 3, with its toothed horn to the right.\nFirst connect two 300 mm cables to it, one for servo 4 and one for servo 7.\nSlide the servo in from the open end of the arm. Use two M2 x 6 screws on each side.",
+   "moves": [
+    {
+     "add": "elbow_servo",
+     "on": "upper_r",
+     "from": [
+      0,
+      0.2588,
+      0.9659
+     ]
+    },
+    {
+     "add": "case_screws_4",
+     "on": "upper_r",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "case_screws_5",
+     "on": "upper_l",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fasten the upper arm",
+   "note": "Slide the arm down over the two horns of servo 2. Turn the horns by hand to align the holes.\nRight side: put the shoulder lever on the arm. Its four holes are in line with its arm. Its long end points away from the elbow. Use four M3 x 12 screws.\nLeft side: use four M3 x 8 screws. A longer screw can press on the servo case.",
+   "moves": [
+    {
+     "add": "upper_r",
+     "on": "shoulder_servo",
+     "from": [
+      0,
+      0.2588,
+      0.9659
+     ]
+    },
+    {
+     "add": "lever",
+     "on": "upper_r",
+     "from": "+x"
+    },
+    {
+     "add": "lever_screws",
+     "on": "lever",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "upper_l_screws",
+     "on": "upper_l",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fasten the post on the lever",
+   "note": "Use the {spool_high.length as length:1} post and an M3 x 16 screw.",
+   "moves": [
+    {
+     "add": "spool_high",
+     "on": "lever",
+     "from": "+x"
+    },
+    {
+     "add": "spool_high_screw",
+     "on": "spool_high",
+     "from": "+x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Build the second shoulder unit",
+   "note": "Use servo 7, with its toothed horn to the right.\nPut the tall plate with the long foot on its left side. Put the third shoulder plate on its right side.\nUse two M2 x 6 screws on each side.\nThen put the orange coupler on the horn, with its deep round side away from the servo. Use four M3 x 6 screws.",
+   "moves": [
+    {
+     "add": "outrigger",
+     "on": "shoulder_servo_2",
+     "from": "-x"
+    },
+    {
+     "add": "shoulder_in",
+     "on": "shoulder_servo_2",
+     "from": "+x"
+    },
+    {
+     "add": "case_screws_10",
+     "on": "outrigger",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "case_screws_11",
+     "on": "shoulder_in",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "coupler",
+     "on": "shoulder_servo_2",
+     "from": "+x"
+    },
+    {
+     "add": "coupler_horn_screws",
+     "on": "coupler",
+     "from": "+x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fasten the second shoulder unit",
+   "note": "Put the orange spacer against the left shoulder plate.\nPush the unit against it from the left. Turn the horn by hand until the coupler aligns with the arm.\nPut two M3 x 30 screws through the two deep holes of the foot. Use the long hex key.\nThen use two M3 x 16 screws in the coupler.\nTo replace servo 7, remove these four screws.",
+   "moves": [
+    {
+     "add": "shoulder_spacer",
+     "on": "shoulder_l",
+     "from": "-x"
+    },
+    {
+     "add": "shoulder_servo_2",
+     "on": "shoulder_spacer",
+     "from": "-x"
+    },
+    {
+     "add": "foot_l_screws",
+     "on": "outrigger",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "coupler_arm_screws",
+     "on": "coupler",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Connect servos 2, 7 and 3",
+   "note": "Put the 150 mm cable from servo 2 into servo 7.\nPut a 300 mm cable from servo 7 into servo 3. Pull it along the outside of the left arm plate and hold it with a cable tie.\nKeep a loop at the shoulder, so that the cable does not become tight.\nMove the arm by hand from front to rear to make sure.",
+   "wires": [
+    {
+     "color": [
+      "black",
+      "red",
+      "white"
+     ],
+     "d": 1.1,
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "shoulder_servo",
+      13.95,
+      5,
+      -16.9
+     ],
+     "to": [
+      "shoulder_servo_2",
+      13.95,
+      -5,
+      -16.9
+     ]
+    },
+    {
+     "color": [
+      "black",
+      "red",
+      "white"
+     ],
+     "d": 1.1,
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "shoulder_servo_2",
+      13.95,
+      5,
+      -16.9
+     ],
+     "to": [
+      "elbow_servo",
+      13.95,
+      5,
+      -16.9
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Build the forearm frame",
+   "note": "Use the two short arm plates and two cross bars.\nThe plate with a slot that is open at the end goes on the left side.\nUse four M3 x 10 screws on each side.",
+   "moves": [
+    {
+     "add": "bars[2]",
+     "on": "fore_r",
+     "from": "-x"
+    },
+    {
+     "add": "bars[3]",
+     "on": "fore_r",
+     "from": "-x"
+    },
+    {
+     "add": "bar_screws_3",
+     "on": "fore_r",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "fore_l",
+     "on": "bars[2]",
+     "from": "-x"
+    },
+    {
+     "add": "bar_screws_4",
+     "on": "fore_l",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Slide in the wrist servo",
+   "note": "Use servo 4, with its toothed horn to the right.\nSlide the servo in from the open end of the forearm. Use two M2 x 6 screws on each side.",
+   "moves": [
+    {
+     "add": "wrist_servo",
+     "on": "fore_r",
+     "from": [
+      0,
+      -0.9925,
+      0.1219
+     ]
+    },
+    {
+     "add": "case_screws_6",
+     "on": "fore_r",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "case_screws_7",
+     "on": "fore_l",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fasten the forearm",
+   "note": "Slide the forearm over the two horns of servo 3. Turn the horns by hand to align the holes.\nRight side: put the elbow lever on the forearm. Its four holes are diagonal. It points up and to the rear when the forearm is level. Use four M3 x 12 screws.\nLeft side: use four M3 x 8 screws.\nThese eight screws and the two center screws of the horns carry the full load of the elbow. Tighten them again after the first day.",
+   "moves": [
+    {
+     "add": "fore_r",
+     "on": "elbow_servo",
+     "from": [
+      0,
+      -0.9925,
+      0.1219
+     ]
+    },
+    {
+     "add": "elbow_lever",
+     "on": "fore_r",
+     "from": "+x"
+    },
+    {
+     "add": "elbow_lever_screws",
+     "on": "elbow_lever",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "fore_l_screws",
+     "on": "fore_l",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fasten the post on the second lever",
+   "note": "Use the {elbow_spool.length as length:1} post and an M3 x 16 screw.",
+   "moves": [
+    {
+     "add": "elbow_spool",
+     "on": "elbow_lever",
+     "from": "+x"
+    },
+    {
+     "add": "elbow_spool_screw",
+     "on": "elbow_spool",
+     "from": "+x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Connect servo 3 to servo 4",
+   "note": "Pull the 300 mm cable through the two cross bars of the forearm.\nKeep a small loop at the elbow.\nFold the forearm fully by hand. It must not touch the plugs on servo 3.",
+   "wires": [
+    {
+     "color": [
+      "black",
+      "red",
+      "white"
+     ],
+     "d": 1.1,
+     "ends": [
+      "attached",
+      "plug"
+     ],
+     "from": [
+      "elbow_servo",
+      13.95,
+      -5,
+      -16.9
+     ],
+     "to": [
+      "wrist_servo",
+      13.95,
+      -5,
+      -16.9
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fasten the roll servo",
+   "note": "Use servo 5. First connect a 150 mm cable for servo 4 and a 300 mm cable for servo 6 to it.\nPut the servo in the orange front frame, with its horn through the hole.\nUse four M2 x 6 screws from the front.",
+   "moves": [
+    {
+     "add": "roll_servo",
+     "on": "roll_mount",
+     "from": [
+      0,
+      0.866,
+      0.5
+     ]
+    },
+    {
+     "add": "case_screws_8",
+     "on": "roll_mount",
+     "from": [
+      0,
+      -0.866,
+      -0.5
+     ],
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fasten the hand plates",
+   "note": "The two plates are the same. Their long corner points up.\nUse two M3 x 10 screws in each plate.",
+   "moves": [
+    {
+     "add": "hand_r",
+     "on": "roll_mount",
+     "from": "+x"
+    },
+    {
+     "add": "mount_r_screws",
+     "on": "hand_r",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "hand_l",
+     "on": "roll_mount",
+     "from": "-x"
+    },
+    {
+     "add": "mount_l_screws",
+     "on": "hand_l",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fasten the gripper servo",
+   "note": "Use servo 6. Put its horn through the large hole of the gripper base.\nUse four M2 x 6 screws from the other side.",
+   "moves": [
+    {
+     "add": "gripper_servo",
+     "on": "palm",
+     "from": [
+      0,
+      -0.5,
+      0.866
+     ]
+    },
+    {
+     "add": "case_screws_9",
+     "on": "palm",
+     "from": [
+      0,
+      0.5,
+      -0.866
+     ],
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fasten the gripper to the hand",
+   "note": "Do this before you put the links on, because they cover the screws.\nAlign the wall of the gripper base with the horn of servo 5.\nUse four M3 x 6 screws.",
+   "moves": [
+    {
+     "add": "palm",
+     "on": "roll_servo",
+     "from": [
+      0,
+      -0.866,
+      -0.5
+     ]
+    },
+    {
+     "add": "palm_screws",
+     "on": "palm",
+     "from": [
+      0,
+      -0.866,
+      -0.5
+     ],
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Connect servo 5 to servo 6",
+   "note": "Keep a loop beside the roll joint, because this joint turns 150 degrees each way.\nTurn the gripper by hand in the two directions. The cable must not become tight.",
+   "wires": [
+    {
+     "color": [
+      "black",
+      "red",
+      "white"
+     ],
+     "d": 1.1,
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "roll_servo",
+      13.95,
+      5,
+      -16.9
+     ],
+     "to": [
+      "gripper_servo",
+      13.95,
+      -5,
+      -16.9
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fit the four gripper links",
+   "note": "Put the link with four screw holes on the horn of servo 6. Use four M3 x 6 screws.\nPut the second gear link on its pin. Engage the teeth so that both links open equally.\nPut the two plain links on the outer pins.",
+   "moves": [
+    {
+     "add": "crank_a",
+     "on": "gripper_servo",
+     "from": [
+      0,
+      0.5,
+      -0.866
+     ]
+    },
+    {
+     "add": "crank_screws",
+     "on": "crank_a",
+     "from": [
+      0,
+      0.5,
+      -0.866
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "crank_b",
+     "on": "palm",
+     "from": [
+      0,
+      0.5,
+      -0.866
+     ]
+    },
+    {
+     "add": "link_a",
+     "on": "palm",
+     "from": [
+      0,
+      0.5,
+      -0.866
+     ]
+    },
+    {
+     "add": "link_b",
+     "on": "palm",
+     "from": [
+      0,
+      0.5,
+      -0.866
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fasten the gripper cover",
+   "note": "Use three M3 x 10 screws, one in each pin.\nMake sure that all links move freely. If they do not, loosen the screws a small amount.",
+   "moves": [
+    {
+     "add": "gripper_cover",
+     "on": "palm",
+     "from": [
+      0,
+      0.5,
+      -0.866
+     ]
+    },
+    {
+     "add": "cover_screws",
+     "on": "gripper_cover",
+     "from": [
+      0,
+      0.5,
+      -0.866
+     ],
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Put the pads on the fingers",
+   "note": "Cut two pieces of {24 mm as length} x {30 mm as length} from the rubber strip.\nRemove the paper and press one on the flat inner face of each finger.",
+   "moves": [
+    {
+     "add": "pads[0]",
+     "on": "finger_a",
+     "from": "+x"
+    },
+    {
+     "add": "pads[1]",
+     "on": "finger_b",
+     "from": "-x"
+    }
+   ]
+  },
+  {
+   "title": "Fit the two fingers",
+   "note": "Put the two pins of each finger into the holes of its two links.\nPut an orange cap on each pin. A normal M3 washer is too small. Use four M3 x 10 screws.\nThe fingers must stay parallel when they open. The jaws open to {90 mm as length}, for a can or a glass.",
+   "moves": [
+    {
+     "add": "finger_a",
+     "on": "crank_a",
+     "from": [
+      0,
+      0.5,
+      -0.866
+     ]
+    },
+    {
+     "add": "finger_caps_a",
+     "on": "finger_a",
+     "from": [
+      0,
+      -0.5,
+      0.866
+     ]
+    },
+    {
+     "add": "finger_a_screws",
+     "on": "finger_a",
+     "from": [
+      0,
+      -0.5,
+      0.866
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "finger_b",
+     "on": "crank_b",
+     "from": [
+      0,
+      0.5,
+      -0.866
+     ]
+    },
+    {
+     "add": "finger_caps_b",
+     "on": "finger_b",
+     "from": [
+      0,
+      -0.5,
+      0.866
+     ]
+    },
+    {
+     "add": "finger_b_screws",
+     "on": "finger_b",
+     "from": [
+      0,
+      -0.5,
+      0.866
+     ],
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fasten the hand to the wrist",
+   "note": "Slide the hand over the two horns of servo 4. Turn the horns by hand to align the holes.\nUse four M3 x 6 screws on each side.",
+   "moves": [
+    {
+     "add": "hand_r",
+     "on": "wrist_servo",
+     "from": [
+      0,
+      -0.866,
+      -0.5
+     ]
+    },
+    {
+     "add": "hand_r_screws",
+     "on": "hand_r",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "hand_l_screws",
+     "on": "hand_l",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Connect servo 4 to servo 5",
+   "note": "Use the 150 mm cable.\nThen move each joint slowly by hand through its full travel. No cable must be tight or between two parts.\nHold the cables to the cross bars with cable ties.",
+   "wires": [
+    {
+     "color": [
+      "black",
+      "red",
+      "white"
+     ],
+     "d": 1.1,
+     "ends": [
+      "plug",
+      "plug"
+     ],
+     "from": [
+      "wrist_servo",
+      13.95,
+      5,
+      -16.9
+     ],
+     "to": [
+      "roll_servo",
+      13.95,
+      -5,
+      -16.9
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Build the two desk clamps",
+   "note": "Put an M8 nut in the pocket of each clamp.\nPush the knob onto the head of the M8 bolt. If the knob is loose, use a drop of glue. Turn the bolt up through the nut.\nPush the round foot onto the end of the bolt.",
+   "moves": [
+    {
+     "add": "clamp_nuts[0]",
+     "on": "clamp_r",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      15
+     ]
+    },
+    {
+     "add": "clamp_bolts[0]",
+     "on": "clamp_nuts[0]",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "clamp_knobs[0]",
+     "on": "clamp_bolts[0]",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "clamp_feet[0]",
+     "on": "clamp_bolts[0]",
+     "from": "-y",
+     "by": "press",
+     "slide": [
+      0,
+      0,
+      6
+     ]
+    },
+    {
+     "add": "clamp_nuts[1]",
+     "on": "clamp_l",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      15
+     ]
+    },
+    {
+     "add": "clamp_bolts[1]",
+     "on": "clamp_nuts[1]",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "clamp_knobs[1]",
+     "on": "clamp_bolts[1]",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "clamp_feet[1]",
+     "on": "clamp_bolts[1]",
+     "from": "-y",
+     "by": "press",
+     "slide": [
+      0,
+      0,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Fasten the clamps to the base",
+   "note": "Slide the clamps into the two openings at the rear.\nUse two M3 x 10 screws from above in each clamp.",
+   "moves": [
+    {
+     "add": [
+      "clamp_r",
+      "clamp_l"
+     ],
+     "on": "base_frame",
+     "from": "+y"
+    },
+    {
+     "add": "clamp_screws",
+     "on": "base_frame",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Clamp the arm to the desk",
+   "note": "Do this before you put on the bands or connect the power. The arm can tip if it is loose.\nUse a strong desk, up to {clamp_r.desk as length} thick. Put the rear of the base at the edge of the desk.\nTighten the two knobs by hand only. Pull the arm to make sure that the base does not move.\nPLA+ becomes loose under a constant load. Tighten the knobs again after one day, and then before each session. If you do not use the arm for weeks, loosen them.",
+   "show": [
+    "clamp_r",
+    "clamp_l",
+    "base_frame"
+   ]
+  },
+  {
+   "title": "Put the shoulder bands on",
+   "note": "Wear eye protection, because a band can break.\nHold the upper arm vertical. Put {bands.bands} size 32 bands on the two posts at the shoulder. Loop each band twice.\nHold the arm when you move it. The bands pull it to the vertical position.",
+   "moves": [
+    {
+     "add": [
+      "bands",
+      "bands_far"
+     ],
+     "on": "spool_low",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Put the elbow bands on",
+   "note": "Put {elbow_bands.bands} size 32 bands on the two posts at the elbow. Loop each band twice.\nHold the forearm while you do this.",
+   "moves": [
+    {
+     "add": [
+      "elbow_bands",
+      "elbow_bands_far"
+     ],
+     "on": "elbow_post",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Adjust the number of bands",
+   "note": "Keep the power off. Hold the arm during this step.\nShoulder: hold the full arm straight out, with an empty gripper. The arm must almost stay in position. Use four to six bands.\nElbow: hold the upper arm level and the forearm straight out, with approximately 100 g in the gripper. The forearm must almost stay in position. If it falls, add one band. If it goes up, remove one. Do not use more than three.\nWith an empty gripper, the forearm can go up. This is correct.\nExamine the bands each month. Replace them if you see a crack.",
+   "show": [
+    "bands",
+    "bands_far",
+    "elbow_bands",
+    "elbow_bands_far"
+   ]
+  },
+  {
+   "title": "Connect the power and USB",
+   "note": "Put the 12 V plug and the USB cable into the board from the right side.\nMove the arm to a low position. Then connect the AC cord to the supply, and then to the wall.\nIf something smells hot or buzzes, disconnect the cord from the wall immediately.",
+   "show": [
+    "supply",
+    "board"
+   ]
+  },
+  {
+   "title": "Limit the torque and heat",
+   "note": "Do this before the first movement.\nSet Max_Torque_Limit to 500 (50 %) on all seven servos, with the torque off. In LeRobot, use bus.write. The strength of the printed parts depends on this limit.\nEach time you start, set Goal_Velocity to 650 on servo 1. The base then turns at about 57 degrees each second. If the hand hits an object at a higher speed, the force can be more than in the stress test.\nFor an empty can or a thin glass, set the gripper to 200 (20 %) first.\nSet Max_Temperature_Limit to 55 on all seven servos. PLA+ becomes soft at about 53 °C. In your software, also read Present_Temperature, and stop the arm when a servo is at 50 °C.\nThe supply gives 5 A. One blocked servo can take 2.7 A, so do not block several joints.",
+   "show": [
+    "yaw_servo",
+    "shoulder_servo",
+    "shoulder_servo_2",
+    "elbow_servo",
+    "wrist_servo",
+    "roll_servo",
+    "gripper_servo"
+   ]
+  },
+  {
+   "title": "Calibrate the arm",
+   "note": "Hold the arm. Put each joint at the middle of its travel. Then run:\nlerobot-calibrate --robot.type=so101_follower --robot.port=PORT --robot.id=arm1\nDo not fold the shoulder, the elbow and the wrist fully forward together. The hand hits the base. Set a limit for this pose in your software.\nThe calibration does not limit the roll joint. Keep it between -150 and 150 degrees, or the cable can break.",
+   "show": [
+    "upper_r",
+    "upper_l",
+    "fore_r",
+    "fore_l",
+    "hand_r",
+    "hand_l"
+   ]
+  },
+  {
+   "title": "Test with no load",
+   "note": "Keep hands, hair and faces away from the arm.\nMove one joint at a time, slowly. The two shoulder servos must move together. If one becomes hot or makes a loud noise, stop and calibrate again.\nThen lift 50 g, 100 g, 250 g and 400 g.\nThe arm falls when the power stops. Hold it before you switch it off.",
+   "show": [
+    "finger_a",
+    "finger_b"
+   ]
+  },
+  {
+   "title": "Hang the camera",
+   "note": "Hang the Logitech C270 above the work area, about {900 mm as length} over the desk.\nPut it about {200 mm as length} in front of the center of the arm's base. Point it straight down, with the long side of the picture from left to right.\nIt then sees about {810 mm as length} x {450 mm as length} of the desk.\nThe highest point of the arm is {540 mm as length} over the desk, so the arm does not reach the camera.\nMark the position, so that you can use it again.",
+   "show": [
+    "finger_a",
+    "finger_b"
+   ]
+  },
+  {
+   "title": "Know the load limits",
+   "note": "Long hold: up to 400 g in all poses in front of the arm.\nShort movement: up to 600 g, for a few seconds.\nIf the bands are old or weak, hold 350 g or less.\nA full 355 ml can is about 380 g. An empty drinking glass is often 250 to 400 g. A full glass can be too heavy.\nThese are calculated values for new bands. Do not hold a load for long with the forearm tilted back past vertical.\nIf a servo becomes too hot to touch, stop and let it cool. A warm PLA+ part can bend slowly and stay bent.\nDo not leave the arm in a hot car or in direct sun.\nThe arm falls when the power stops. Support it before you turn the power off.\nKeep liquids away from the board and the supply.\nWith a level hand, put a tall can or glass {300 mm as length} to {345 mm as length} from the center of the base. Tilt the hand down for a nearer object.\nAim the open jaws at the middle of the object. In the simulation, a can {12 mm as length} off center and a glass {5 mm as length} off center still went between the jaws.",
+   "show": [
+    "shoulder_servo",
+    "shoulder_servo_2",
+    "elbow_servo"
+   ]
+  }
+ ]
+}
