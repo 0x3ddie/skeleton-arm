@@ -11,6 +11,7 @@
 | `train.py` | Trains a policy with PufferLib |
 | `evaluate.py` | Tests the checkpoints and draws the training curve |
 | `play.py` | Shows or records a policy |
+| `plot_loads.py` | Draws the [load charts](../docs/loads.md) |
 | `policies/` | Trained policies |
 | `results/` | Test results of all checkpoints |
 
@@ -104,5 +105,6 @@ Full videos: [reach](../media/training_reach.mp4), [pick](../media/training_pick
 ### Limits
 
 - These results are from the simulation only. The policies have not been tested on a real arm.
+- Do not run `pick.pt` on a real arm. The [load charts](../docs/loads.md#torque) show that its servos vibrate at the torque limit during the approach, and that the elbow servo holds more than its rated torque.
 - The pick policies turn the base while they lift, because the reward does not prevent it. Run 0 turns it to the end of its range and drops some cans off the desk.
 - `train.py` does not use `--randomize` by default. Use it for a policy that must run on the real arm.

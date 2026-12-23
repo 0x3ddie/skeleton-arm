@@ -98,6 +98,14 @@ It also has Gymnasium environments for a reach and a pick task, a PufferLib trai
 
 [STEP/skeleton_arm.step](STEP/skeleton_arm.step) has the full assembly. The parametric source is in [CAD](CAD) as Partdown text files. [docs/stress_tests.md](docs/stress_tests.md) lists the load cases and results.
 
+## Loads
+
+[docs/loads.md](docs/loads.md) has charts of the payload, servo torque, supply current and stress.
+
+<p align="center">
+  <img src="docs/charts/stress.png" width="80%" alt="Stress maps of the printed parts">
+</p>
+
 ## Safety
 
 Clamp the base to the desk before you connect power. The arm drops when it loses power, so hold it before you switch it off. Keep hands, hair and faces away from it when it moves. Have someone with mechanical or electrical experience check the design before you use it.

@@ -1,6 +1,6 @@
 # Stress tests
 
-Finite element results for single parts in PLA. The target safety factor is 2. Nothing here has been measured on a printed part.
+Finite element results for single parts in PLA. The target safety factor is 2. Nothing here has been measured on a printed part. [loads.md](loads.md#stress) has stress maps of all the tests.
 
 | Part | Load case | Safety factor | Deflection |
 |---|---|---|---|

@@ -281,7 +281,8 @@ lerobot-setup-motors --robot.type=so101_follower --robot.port=PORT
 ## 47. Limit the torque and heat
 
 - Do this before the first movement.
-- Set Max_Torque_Limit to 500 (50 %) on all seven servos, with the torque off. In LeRobot, use bus.write. The strength of the printed parts depends on this limit.
+- Set Max_Torque_Limit to 500 (50 %) on servos 1 to 5 and 7, with the torque off. In LeRobot, use bus.write. The strength of the printed parts depends on this limit.
+- Set Max_Torque_Limit to 300 (30 %) on servo 6. The gripper pushes with its full torque while it holds an object, and more than 33 % is too much for continuous use.
 - Each time you start, set Goal_Velocity to 650 on servo 1. The base then turns at about 57 degrees each second. If the hand hits an object at a higher speed, the force can be more than in the stress test.
 - For an empty can or a thin glass, set the gripper to 200 (20 %) first.
 - Set Max_Temperature_Limit to 55 on all seven servos. PLA+ becomes soft at about 53 °C. In your software, also read Present_Temperature, and stop the arm when a servo is at 50 °C.
@@ -313,7 +314,7 @@ lerobot-calibrate --robot.type=so101_follower --robot.port=PORT --robot.id=arm1
 
 ## 51. Know the load limits
 
-- Long hold: up to 400 g in all poses in front of the arm.
+- Long hold: up to 400 g in front of the arm. With the hand high and near the base, up to 380 g.
 - Short movement: up to 600 g, for a few seconds.
 - If the bands are old or weak, hold 350 g or less.
 - A full 355 ml can is about 380 g. An empty drinking glass is often 250 to 400 g. A full glass can be too heavy.
