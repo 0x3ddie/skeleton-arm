@@ -12,6 +12,7 @@
 | `evaluate.py` | Tests the checkpoints and draws the training curve |
 | `play.py` | Shows or records a policy |
 | `plot_loads.py` | Draws the [load charts](../docs/loads.md) |
+| `load_video.py` | Shows the load on each servo and part [during a motion](../docs/loads.md) |
 | `policies/` | Trained policies |
 | `results/` | Test results of all checkpoints |
 

@@ -100,10 +100,10 @@ It also has Gymnasium environments for a reach and a pick task, a PufferLib trai
 
 ## Loads
 
-[docs/loads.md](docs/loads.md) has charts of the payload, servo torque, supply current and stress.
+[docs/loads.md](docs/loads.md) shows the load on each servo and printed part during a motion, and has charts of the payload, torque, supply current and stress.
 
 <p align="center">
-  <img src="docs/charts/stress.png" width="80%" alt="Stress maps of the printed parts">
+  <img src="media/loads.gif" width="100%" alt="Load on each servo and printed part while the arm picks up a can">
 </p>
 
 ## Safety

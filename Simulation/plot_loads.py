@@ -106,13 +106,13 @@ def plot_payload():
 
 
 def record(run):
-    """Run a function and return the time, torque and speed of the six actuators at each step."""
+    """Run a function and return the time, torque and speed of the six actuators, and qpos, at each step."""
     rows, step = [], mujoco.mj_step
 
     def logged(model, data, count=1):
         for _ in range(count):
             step(model, data)
-            rows.append([data.time, *data.actuator_force, *data.qvel[:6]])
+            rows.append([data.time, *data.actuator_force, *data.qvel[:6], *data.qpos])
 
     mujoco.mj_step = logged
     try:
@@ -121,10 +121,10 @@ def record(run):
     finally:
         mujoco.mj_step = step
     rows = np.array(rows)
-    time, torque, speed = rows[:, 0], rows[:, 1:7], rows[:, 7:]
+    time, torque, speed, qpos = np.split(rows, [1, 7, 13], axis=1)
     torque[:, 1] /= 2  # two servos at the shoulder
-    keep = time > 0.05
-    return time[keep], torque[keep], speed[keep]
+    keep = time[:, 0] > 0.05
+    return time[keep, 0], torque[keep], speed[keep], qpos[keep]
 
 
 def scripted_pick():
@@ -156,7 +156,7 @@ def supply_current(torque, speed):
 def plot_torque(runs):
     figure, axes = plt.subplots(2, 3, figsize=(9, 4.8), sharex=True, sharey=True, layout="constrained")
     for i, (axis, name) in enumerate(zip(axes.flat, SERVOS)):
-        for (label, color), (time, torque, _) in runs.items():
+        for (label, color), (time, torque, *_) in runs.items():
             draw_range(axis, time, np.abs(torque[:, i]), color, label)
         axis.axhline(LIMIT, color=INK, linewidth=1, linestyle="--")
         axis.axhline(RATED, color=MUTED, linewidth=1, linestyle=":")
@@ -174,7 +174,7 @@ def plot_torque(runs):
 
 def plot_power(runs):
     figure, (left, right) = plt.subplots(1, 2, figsize=(9, 3.8), layout="constrained")
-    for (label, color), (time, torque, speed) in runs.items():
+    for (label, color), (time, torque, speed, _) in runs.items():
         draw_range(left, time, supply_current(torque, speed), color, label)
         moving = np.abs(speed[::20]).ravel(), np.abs(torque[::20]).ravel()
         right.scatter(*moving, s=5, color=color, alpha=0.35, linewidths=0)
@@ -199,7 +199,7 @@ def main():
     CHARTS.mkdir(parents=True, exist_ok=True)
     plot_payload()
     runs = {("pick_can.py", BLUE): record(scripted_pick), ("Trained pick policy", ORANGE): record(policy_pick)}
-    for (label, _), (_, torque, speed) in runs.items():
+    for (label, _), (_, torque, speed, _) in runs.items():
         torque_rms, over = np.sqrt((torque**2).mean(0)), 100 * (np.abs(torque) > RATED).mean(0)
         print(f"{label}: supply current mean {supply_current(torque, speed).mean():.1f} A, "
               f"peak {supply_current(torque, speed).max():.1f} A")

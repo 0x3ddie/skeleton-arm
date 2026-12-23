@@ -1,0 +1,58 @@
+{
+ "title": "Grip, short",
+ "format": "2.126",
+ "target": 2,
+ "maxDeflection_mm": 2,
+ "body": "finger_a",
+ "dependsOn": [
+  "finger_a",
+  "crank_a",
+  "link_a",
+  "gripper_servo"
+ ],
+ "partMaterial": "PLA",
+ "partMade": {
+  "formedBy": "",
+  "others": "d1rb61c2166136261:03b7a,067zc,3ndkd,3q58k,3ujvs,4h9r5 l7atg icx6v 0.483 511000 105.7 -99.3 -26 92.4,4iv5w,55jh5,568hp,5fxfe lj25j cijd9 0.00429 23300 0 -21.3 -12.3 -3.2,5rcri,7fh8j,bvlgv,by65e,cx4t2,czyni,ed0ia,jcxzl,k78i2,kljvn,kqswl,lb1tb 5e7co tntfp 0.0217 50600 0 18.4 -75.5 6,lxf9r,mpdrh,nke8d,nsl74,orh47,qusya,rxdhb,svprk,w8497,wrsut,x90z3,yjudy,yvlsk jgiiq aei4y 0.00358 16500 41.8 -26.8 -33 -2.1",
+  "touchedWhenRun": [1,1,0],
+  "ranOn": "d1rb61c2166136261z 3302211681 3411692205 [-0.5,0,-0.866] 1496802214 18"
+ },
+ "partBox": [
+  [-15.2,-6.2,-6],
+  [52,25.19,18]
+ ],
+ "partUp": [-0.5,0,-0.866],
+ "down": [0,0,1],
+ "seconds": 60,
+ "allowances": [
+  {
+   "name": "at 35 °C",
+   "strength": 0.85,
+   "stiffness": 0.9
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Crank pin",
+   "faces": [
+    "pins convex [0,0,-1] from [-3.75,-3.75,-4.5] to [3.75,3.75,0] 0t7z-s0yb-188-9lu0-@r2vl"
+   ]
+  },
+  {
+   "name": "Link pin",
+   "faces": [
+    "pins convex [0,0,-1] from [-12.75,15.25,-4.5] to [-5.25,22.75,0] 0t7z-o4ff-188-w5ht-@rhfw"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Can",
+   "faces": [
+    "jaw flat [0,-1,0] from [3.98,-5,-6] to [51.2,-5,18] 0t7z-lpm3-94-@68g4"
+   ],
+   "newtons": [0,24,-5],
+   "supports": false
+  }
+ ]
+}

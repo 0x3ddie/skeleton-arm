@@ -14,6 +14,8 @@ Finite element results for single parts in PLA. The target safety factor is 2. N
 | Shoulder coupler | 92 N at 32 mm | 3.61 | 0.38 mm |
 | Desk clamp | 300 N | 3.89 | 1.87 mm |
 | Upper arm plate | Sudden stop with 400 g | 4.27 | 0.96 mm |
+| Forearm plate | 400 g payload for 1 min | 4.52 | 0.40 mm |
+| Finger | 24 N grip for 1 min | 4.78 | 0.18 mm |
 | Forearm plate | Fast base rotation | 14 | 0.28 mm |
 
 The arm and shoulder cases use 65% of the PLA strength and 80% of its stiffness, for a part at 45 °C beside a warm servo. The finger case is at 35 °C.

@@ -2,6 +2,22 @@
 
 All values are calculated. Nothing here has been measured on a real arm.
 
+## Load during a motion
+
+![Load on each servo and printed part while the arm picks up a can](../media/loads.gif)
+
+Each servo and printed part has the color of its load. The line below shows the time. [Full video](../media/loads.mp4)
+
+![Load on each servo and printed part over time](charts/loads.png)
+
+100% is the design limit. For a servo it is the rated torque for continuous use (0.98 N m), and the load is averaged over 0.2 s. For a printed part it is half of its strength for a short load (safety factor 2). A servo can be above 100% for a short time, but it becomes hot if it stays there.
+
+- **Servos** reach their limits first. The gripper is at 150% while it holds the can, because the model uses the 50% torque setting. The assembly guide now uses 30%, which gives 90%.
+- **Printed parts** stay below 80% in both motions.
+- **Pick policy:** the elbow and the gripper stay above their limits until the end of the episode.
+
+The stress is estimated. It is the result of one stress test for each part, scaled with the torque of the servo that the part holds. It does not include side loads and impacts. The gray parts have no stress test for this motion. The elbow band lever is not shown, because the rubber bands pull on it all the time. The pull is 22 to 41 N in these motions, and its stress test uses 49 N for 1000 h.
+
 ## Payload
 
 ![Largest payload for each position of the hand](charts/payload.png)
@@ -53,5 +69,6 @@ The load cases and their limits are in [stress_tests.md](stress_tests.md).
 cd Simulation
 pip install -r requirements.txt
 python plot_loads.py
+python load_video.py
 python ../CAD/plot_stress.py
 ```

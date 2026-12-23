@@ -1,0 +1,107 @@
+{
+ "title": "Elbow: move 400 g",
+ "format": "2.126",
+ "target": 2,
+ "maxDeflection_mm": 1.5,
+ "body": "fore_r",
+ "dependsOn": [
+  "fore_r",
+  "hand_r",
+  "palm",
+  "finger_a",
+  "roll_mount",
+  "bars"
+ ],
+ "partMaterial": "PLA",
+ "partMade": {
+  "formedBy": "",
+  "others": "d1rb61c2166136261:03b7a,067zc,3ndkd pqc7c 8txyn 0.0811 253000 41 19.4 52.8 -24.6,3q58k a7sk2 d1n5z 0.0148 21200 42 26.6 36.6 -18.3,3ujvs,4h9r5,4iv5w,55jh5,568hp,5fxfe,5rcri,7fh8j,bvlgv,by65e,cx4t2,czyni,ed0ia xy5xp 6wisc 0.0177 58000 20.7 126.5 5.8 -19.2,jcxzl,k78i2,kljvn,kqswl,lb1tb dsist 7sonu 0.0434 255000 42.5 208.9 82 -19.2,lxf9r,mpdrh,nke8d,nsl74,orh47,qusya,rxdhb,svprk la97h tntfp 0.0094 135000 0 162.2 45.1 -19.2,w8497,wrsut,x90z3 v1pci tntfp 0.00998 68000 0 149.5 23.2 -19.2,yjudy,yvlsk",
+  "touchedWhenRun": [0,0.51,0,0.52,0,0,0],
+  "ranOn": "d1rb61c2166136261z 306279887 413752417 [0.122,-0.993,0] 1590468145 25"
+ },
+ "partBox": [
+  [-13,-19,-9],
+  [83,19,6.2]
+ ],
+ "partUp": [0.122,-0.993,0],
+ "down": [0,1,0],
+ "seconds": 60,
+ "allowances": [
+  {
+   "name": "at 45 °C, beside a warm servo",
+   "strength": 0.65,
+   "stiffness": 0.8
+  }
+ ],
+ "clamps": [
+  {
+   "name": "Elbow horn",
+   "faces": [
+    "horn_screws hole [0,0,-1] from [5.3,-1.7,0] to [8.7,1.7,6.2] 0t7z-b7ig-314-erhp-88m0-@47q4",
+    "horn_screws hole [0,0,-1] from [-1.7,5.3,0] to [1.7,8.7,6.2] 0t7z-ja68-314-cwbx-m08o-@q28z",
+    "horn_screws hole [0,0,-1] from [-8.7,-1.7,0] to [-5.3,1.7,6.2] 0t7z-nbtd-314-erhp-88m0-@yg0q",
+    "horn_screws hole [0,0,-1] from [-1.7,-8.7,0] to [1.7,-5.3,6.2] 0t7z-r8c9-314-cwbx-m08o-@60kx"
+   ]
+  },
+  {
+   "name": "Bar 1 inside",
+   "faces": [
+    "plate flat [0,0,-1] from [-13,-17,0] to [58.5,17,0] 0t7z-lpm3-83-@cva5"
+   ],
+   "rests": true,
+   "between": {
+    "x": [29,35]
+   }
+  },
+  {
+   "name": "Bar 1 screws",
+   "faces": [
+    "plate flat [0,0,1] from [-13,-17,6.2] to [83,17,6.2] 0t7z-lpm3-86-@69vo"
+   ],
+   "rests": true,
+   "between": {
+    "x": [29,35]
+   }
+  },
+  {
+   "name": "Bar 2 inside",
+   "faces": [
+    "plate flat [0,0,-1] from [-13,-17,0] to [58.5,17,0] 0t7z-lpm3-83-@cva5"
+   ],
+   "rests": true,
+   "between": {
+    "x": [51,57]
+   }
+  },
+  {
+   "name": "Bar 2 screws",
+   "faces": [
+    "plate flat [0,0,1] from [-13,-17,6.2] to [83,17,6.2] 0t7z-lpm3-86-@69vo"
+   ],
+   "rests": true,
+   "between": {
+    "x": [51,57]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Servo, front",
+   "faces": [
+    "servo_walls flat [0,-1,0] from [64.8,12.53,-9] to [83,12.53,-3.5] 0t7z-ahhc-100-61bi-@zvfz"
+   ],
+   "spot": [79.5,12.53,-6],
+   "newtons": [0,73,0],
+   "supports": false
+  },
+  {
+   "name": "Servo, rear",
+   "faces": [
+    "servo_walls flat [0,1,0] from [64.8,-12.53,-9] to [83,-12.53,-3.5] 0t7z-s0yb-100-mp5b-@j66x"
+   ],
+   "spot": [65.2,-12.53,-6],
+   "newtons": [0,-65.6,0],
+   "supports": false
+  }
+ ]
+}
