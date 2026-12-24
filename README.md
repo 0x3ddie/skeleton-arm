@@ -1,13 +1,16 @@
-# Skeleton Arm
+# skarm (skeleton arm)
 
 <p align="center">
   <img src="media/arm.png" width="49%" alt="Skeleton Arm">
   <img src="media/reach.png" width="49%" alt="Skeleton Arm reaching forward">
 </p>
 
-Skeleton Arm is an open-source desktop robot arm with 5 degrees of freedom and a parallel gripper. It has a flat, 3D-printed frame that is quick to print and easy to repair. It uses seven STS3215 bus servos and runs with [LeRobot](https://github.com/huggingface/lerobot).
+Skeleton Arm is my open-source desktop robot arm with 5 degrees of freedom and a parallel gripper. It has a flat, 3D-printed frame that is quick to print and easy to repair. It uses seven STS3215 bus servos and runs with [LeRobot](https://github.com/huggingface/lerobot).
 
-The first arm is being printed now. The load figures below are calculated and have not been measured on a real arm.
+First arm has been built with PLA+ on a Neptune 3 Pro Elegoo printer. 
+
+Second arm will use PETG filament. Issues from Arm 1 come from weak servos, so an upgrade is needed + will modify arm specs when I find something suitable. 
+
 
 ## Specifications
 
